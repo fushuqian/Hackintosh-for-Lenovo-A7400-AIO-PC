@@ -1,0 +1,633 @@
+=== date ===
+2026年12月23日 星期三 13时40分37秒 CST
+=== nvram boot-args ===
+boot-args	-v keepsyms=1 alcid=3 debug=0x100 -igfxvesa
+=== system_profiler SPDisplaysDataType ===
+Graphics/Displays:
+
+    Intel HD Graphics 530:
+
+      Chipset Model: Intel HD Graphics 530
+      Type: GPU
+      Bus: Built-In
+      VRAM (Total): 5 MB
+      VRAM (Dynamic, Max): 
+      Vendor: Intel
+      Device ID: 0x1912
+      Revision ID: 0x0006
+      Kernel Extension Info: No Kext Loaded
+      Displays:
+        Display:
+          Resolution: 1600 x 900
+          UI Looks like: 1600 x 900
+          Framebuffer Depth: 24-Bit Color (ARGB8888)
+          Main Display: Yes
+          Mirror: Off
+          Online: Yes
+
+=== loaded graphics kexts ===
+   51    6 0                  0x31000    0x31000    as.vit9696.Lilu (1.7.2) C2A303B8-6D22-3163-A905-5DB8E340D285 <9 7 6 3 2 1>
+   52    0 0                  0x82000    0x82000    as.vit9696.WhateverGreen (1.7.1) 1EAB6DC3-887F-37A7-82BB-F86E987ED5A3 <51 16 9 7 6 3 2 1>
+  106    6 0xffffff7f97b28000 0x4000     0x4000     com.apple.AppleGraphicsDeviceControl (6.5.7) EF4300DC-5ACF-39AA-8B91-913644668A07 <105 16 9 8 7 6 3 1>
+  138    0 0xffffff7f98ccb000 0xbf000    0xbf000    com.apple.driver.AppleIntelSKLGraphicsFramebuffer (18.0.8) 3A9F0005-6C71-324E-8ED6-C6C1FD30E2DD <137 106 105 45 16 15 9 8 7 6 3 1>
+  149    0 0xffffff7f98bcc000 0xbd000    0xbd000    com.apple.driver.AppleIntelSKLGraphics (18.0.8) 45452AF2-1FFA-3BA6-92F8-93B987314894 <137 105 89 16 9 8 7 6 3 1>
+  150    1 0xffffff7f97b10000 0x1000     0x1000     com.apple.driver.AppleGraphicsControl (6.5.7) 313CC6B6-3515-3ED0-9887-A3EE0BF07641 <9 7 6 3 1>
+  151    0 0xffffff7f97b31000 0xa000     0xa000     com.apple.driver.AppleGraphicsDevicePolicy (6.5.7) 1DE152CA-7785-3FFB-82BA-52766BA8BEE7 <150 106 105 16 15 9 8 7 6 3 1>
+=== ioreg IGPU properties ===
+  |   "IOKitDiagnostics" = {"Instance allocation"=3210472,"Container allocation"=5854992,"Pageable allocation"=7831552,"Classes"={"IONDRVFramebuffer"=1,"AppleSNBFBUserClient"=0,"IGAccelCommandQueue"=0,"IOHIDEventServiceFastPathUserClient"=0,"IOKitDiagnosticsClient"=0,"IONaturalMemoryCursor"=0,"AppleUSBXHCIIsochronousRequestPool"=1,"DspFuncBuzzKill"=0,"AppleUSBDiagnostics"=0,"IOUSBHostHIDDevice"=0,"AppleHDAMikeyInternalCS4208"=0,"IOEventLink"=0,"AppleUSBRequest"=1,"AppleSMCPMC"=0,"IGAccelSharedUserClient"=0,"AppleASMedia1042USBXHCICommandRing"=0,"IOAudioClientBufferSet"=0,"AppleHDATDM_Codec"=0,"IOUSBMassStorageDriverRequestTimer"=0,"IOUserBlockStorageDevice"=0,"IOHDACodecDevice"=2,"AppleAHCIWorkLoop"=4,"IORegistryEntry"=106,"IOUSBMassStorageUASDriver"=0,"AppleAHCIPort"=1,"AppleHDAWorkLoop"=1,"IORTC"=1,"AppleNVMeRequestPoolTagReserve"=0,"IOHIDevice"=0,"IOPCIEventSource"=0,"AppleHDAHardwareConfigDriver"=0,"DspFuncUserClient"=0,"IO80211DriverCommandDescriptor"=0,"AppleHDAHardwareConfigDriverLoader"=0,"IOMemoryCursor"=1,"IOPMGR"=0,"AppleHDATDM_CS42L81"=0,"IOBreaker"=0,"AppleIntelFramebuffer"=0,"IGFlushNotifyInterruptEventSource"=0,"AppleHDAFunctionGroup_80862807"=1,"AppleUSBUserHCIDevice"=0,"IOUSBLowLatencyCommandLegacy"=0,"AppleUSBUserHCITransferQueue"=0,"AppleUSB20HubPort"=3,"EFIData"=185,"AppleUSB20KeyboardHub"=0,"AppleUSBXHCIPort"=2,"AppleSMCControl"=0,"IOAccelCommandQueue"=0,"DspFunc4ChOutput"=0,"IGRangeAllocator"=0,"IOSurfaceSharedEventNotification"=0,"AppleHDAFunctionGroupWM8800"=0,"AppleKeyStoreUserClient"=21,"IOSMBusRequest"=0,"IntelFBClientControl"=0,"IOSkywalkPacket"=1,"DspFuncBeamFormer"=0,"IOPMServiceInterestNotifier"=85,"AppleACPILid"=0,"hv_vmx_vcpua_t"=0,"IOHIDResourceQueue"=0,"IOStorage"=4,"AppleUpstreamUserClientDriver"=1,"CSRBluetoothHostControllerUSBTransport"=1,"IOAccelSegmentResourceList"=0,"AppleUSBRequestPool"=2,"IOSerialStreamSync"=1,"IOHIDConsumer"=0,"IO80211AWDLMulticastPeer"=1,"AppleUSBHostCompositeDevice"=2,"IOSharedInterruptController"=1,"IOHIDClientData"=6,"IOBluetoothMemoryDescriptorRetainer"=0,"IOGraphicsWorkLoop"=2,"hv_vmx_vm_t"=0,"AppleHDATDMBusManagerCS4208"=0,"IGAccelVideoContextMedia"=0,"IOTimeSyncClockManagerUserClient"=1,"OSSerializer"=59,"IOPCIMessagedInterruptController"=1,"OSCollection"=5,"IOUserEthernetResourceUserClient"=0,"IOUSBDeviceUserClientV2"=1,"AppleHDAEngineOutput"=1,"_IOServiceNullNotifier"=1,"IOTimeSyncUnicastUDPv4PtPPort"=0,"IOUserNetworkRxCompletionQueue"=0,"IOSkywalkMemorySegment"=68,"IOBluetoothHCIUserClient"=1,"hv_vioapic_t"=0,"AppleUSB20InternalIntelHubClient"=0,"AppleIntelPCHPMC"=1,"AppleIntelPlane"=0,"com_apple_driver_pm_cpu_reporter"=1,"IONetworkStackUserClient"=1,"IOTimeSyncPortManager"=0,"AppleDisplay"=1,"_IOServiceNotifier"=538,"IOInterleavedMemoryDescriptor"=0,"AppleHDAFunctionGroupGT216"=0,"AppleAPFSUserClient"=0,"AppleUSBLegacyInterfaceUserClient"=0,"IOServiceStateNotificationEventSource"=0,"AppleUSBUserHCIResources"=1,"AppleGraphicsDevicePolicy"=0,"AppleHDAFunctionGroupCS4208"=0,"IGAccel2DContext"=0,"IOSkywalkEthernetInterface"=1,"IGScheduler"=0,"IOSKArena"=60,"DspFuncVolume_4ch"=0,"AppleUSBXHCILPTCommandRing"=0,"IOUSBHostDevice"=4,"IOSubMemoryDescriptor"=8,"IOTimeSyncEthernetInterfaceAdapter"=0,"AppleUSBRequestCompleter"=1,"IOAVBNubUserClient"=0,"IOAHCIPortInterface"=1,"IOServiceUserNotification"=445,"AppleFDEKeyStoreUserClient"=0,"AppleUSBHostResourcesTypeCBPC"=0,"IO80211ThroughputCache"=0,"IOPlatformSensor"=0,"IO80211PacketDescriptor"=4096,"DspFuncPreGain"=0,"IOSkywalkNetworkBSDClient"=1,"IOHIDReportElementQueue"=0,"AirPort_BrcmNIC_InputQueue"=1,"IGHardwareBlit3DContext"=0,"com_apple_filesystems_apfs"=1,"AUAEffectUnitDictionary"=0,"DigitizerTransducer"=0,"IOSKRegionMapper"=199,"IOBluetoothL2CAPInformationFrameMemoryBlock"=0,"IOMbufMemoryCursor"=1,"IOAccelDevice2"=0,"IOSKMemoryArray"=0,"IOAccelCLContext2"=0,"AppleUSBUserHCITransferStructPool"=0,"AppleHDAController"=1,"IOCPU"=1,"IOAccelMTLEvent2"=0,"IOAccelDisplayMachine"=0,"IOAccelEventMachineFast2"=0,"OSAction_IOUserNetworkEthernet__DataAvailable"=0,"AppleACPIEventPoller"=1,"IO80211ActionFrameDescriptor"=0,"IONetworkStack"=1,"DspFuncBiquad"=0,"CCDataPipeBlob"=0,"IOTimeSyncNetworkPortUserClient"=0,"ApplePlatformEnabler"=1,"IOSCSIPeripheralDeviceType07"=0,"IOSlaveMemory"=0,"ACMKeybagKernelService"=0,"AppleHDAFunctionGroupATI_RS710"=0,"ACMRestrictedModeAnalyticsKernelService"=1,"IO80211Interface"=1,"IOSimpleReporter"=259,"AppleUSBUserHCIIsochronousTransferQueue"=0,"AppleUSBXHCILPTHB"=0,"IOModemSerialStreamSync"=0,"AppleHDATDM_CS42L83"=0,"IOHDIXControllerUserClient"=0,"IOUSBMassStorageCBIDriverNub"=0,"AppleALC"=1,"com_apple_AppleFSCompression_AppleFSCompressionTypeZlib"=1,"AppleHDATDMAmpMAX98706"=0,"DspFunc2Dot2Crossover"=0,"AppleAHCIEventSource"=4,"IOUSBInterface"=1,"AppleUSBLegacyRoot"=1,"CCFaultReporter"=1,"IOAccelChannel2"=0,"IO80211EventSource"=1,"AppleHDAPathControl"=8,"AGPMClient"=0,"AppleHDATDMAmpTAS5764L"=0,"IOSCSIPrimaryCommandsDevice"=0,"AppleNVMeWorkLoop"=2,"IOAccelEventFence"=0,"IOAHCIPollerInterface"=0,"IOTimeSyncDomainUserClient"=0,"AppleMCCSControlGibraltar"=0,"AppleUSBAudioInterruptPipe"=0,"IOHIDProviderPropertyMerger"=0,"AppleSMBusControllerMCP"=0,"IOUSBDevice"=1,"IOGDiagnosticUserClient"=0,"AppleSEPControl"=0,"IOAccelVidMemory"=0,"AppleHDAEngineInput"=1,"IOServiceNotificationDispatchSource"=0,"IOUSBMassStorageResourceUserClient"=0,"IOAccelDisplayPipeTransaction2"=0,"IOSkywalkNetworkInterface"=1,"IOHIDKeyboard"=0,"IOTimeSyncEdgeTimeCaptureUserClient"=0,"AUAConfigurationDictionary"=0,"IOACPIPlatformDevice"=166,"AppleSATAExpress"=0,"IOUserService"=1,"_IOServiceInterestNotifier"=109,"AppleUSBHostRequestCompleter"=4,"IOBluetoothLocalUtilityEventSource"=0,"IntelAccelerator"=0,"IOFramebufferI2CInterface"=0,"IOPowerConnection"=92,"IOFBController"=1,"IOWatchDogTimer"=0,"IOEventSource"=15,"IOUserNetworkTxCompletionQueue"=0,"IODMACommand"=45,"IOMachPort"=1113,"IOPMinformeeList"=102,"IO80211AsyncUserClientParameters"=0,"AppleCredentialManager"=1,"IO80211LinkRecovery"=0,"AppleUSB30XHCITypeCPort"=0,"MEIClientList"=0,"UVCService"=0,"AppleACPIPowerResource"=0,"CCLogStream"=5,"IOPCIHostBridgeData"=1,"AGDPUserClient"=0,"AppleUSBHostControllerIsochEndpoint"=0,"IOHIDEvent"=0,"IO80211AsyncEventUserClient"=0,"DspFuncNoiseCanceller"=1,"IOAccelTask"=0,"OSDictionary"=14285,"IOAccelGLContext2"=0,"IOAGPDevice"=0,"IOHDACodecDeviceUserClient"=0,"AppleUSB20InternalHub"=1,"AppleUSBXHCIParkingCommandRing"=0,"IGInterruptBridge"=0,"AppleUSBHostBulkHIDDevice"=0,"AppleFDEKeyStore"=1,"AppleUSB20InternalIntelHub"=0,"IGStolenMemoryPool"=0,"IODisplayWrangler"=1,"IOUSBMassStorageDriverUFIDevice"=0,"AppleUSBIORequest"=75,"_IOUserServerCheckInCancellationHandler"=0,"IOUSBPipeV2"=0,"DspFuncFIRdirect"=0,"IOUSBMassStorageResource"=1,"AppleUSBHostLegacyClient"=4,"IO80211HistogramReporter"=0,"IGAccelSurface"=0,"AppleHDATDMSinkDevice"=0,"IOAccelKernelMappedMemory"=0,"IOTimeSyncUnicastUDPv6PtPPort"=0,"Dont_Steal_Mac_OS_X"=1,"IOAudioTimeIntervalFilterIIR"=0,"IOHIDEventSource"=6,"GTraceBuffer"=4,"OSSet"=877,"AppleUSBUserHCIUserClient"=0,"AppleIntelPanel"=1,"AppleNVMeRequestPool"=1,"IOAccelBlockFence"=0,"DspFuncCalibrationEQ"=0,"AppleUSB30XHCICardReaderPort"=0,"AppleIntelScaler"=0,"IOAudioEngineUserClient"=17,"AGPMHeuristic4"=0,"IOPCIHostBridge"=1,"HDCP2CLASS"=0,"AppleHDAWidget_80862805"=0,"DspFuncChOutput"=0,"IGSemaphoreWaitBufferQueue"=0,"IOCommand"=85,"AppleHDAWidgetAD1984"=34,"IOTimeSyncTranslationMach"=1,"AppleUSB30GLHub"=0,"IOAudioTimerEvent"=0,"CCDataPipe"=3,"DspPatchPoint"=28,"IOSCSIProtocolInterface"=0,"AppleTDMType00"=0,"AppleUSBXHCIAR"=0,"IOTimeSyncNanosecondSnapshotService"=0,"IOPlatformIO"=0,"IOAVBNub"=1,"AppleHDAFunctionGroupALC885"=0,"IGAccelVideoContextMain"=0,"AppleHDAFunctionGroup"=2,"AppleHDAFunctionGroupExternalControl"=2,"IOGUIDPartitionScheme"=1,"AppleHDANode"=2,"IOUSBMassStorageUFIDriverNub"=0,"OSCollectionIterator"=13,"AppleEFIRuntime"=1,"IOFilterScheme"=0,"AppleMCCSIOController"=2,"AppleUSBHostResources"=1,"IONVMeController"=1,"AppleUSBAudioIsocFrameList"=0,"IOApplePartitionScheme"=0,"CamelliaTcon2"=0,"IOSurfaceRootUserClient"=8,"IOSkywalkInterface"=1,"IO80211PeerExtendedStats"=0,"IOTimeSyncTranslationPMGR"=0,"IODisplay"=1,"TDMConfig"=0,"IOHIDAsyncReportQueue"=0,"IOSkywalkPacketQueue"=4,"IOUserEthernetResource"=1,"IOBasicOutputQueue"=2,"AppleS3ELabController"=0,"AppleHDACodec"=1,"AppleUSBHostControllerListElement"=0,"AppleSEPIntelIOP"=0,"IOUSBControllerIsochListElement"=0,"IOAccelSharedUserClient2"=0,"IOPacketQueue"=1,"IOFramebufferSharedUserClient"=1,"AppleGPUWranglerClient"=4,"IOUserClient"=31,"IOHITabletPointer"=0,"IGAccelDisplayPipe"=0,"IO80211PeerBssSteeringManager"=1,"IOAVBAudioLoader"=0,"AppleUSBAudioStreamNode"=0,"AppleUSBHostControllerIsochListElement"=0,"AppleUSB30HubPort"=0,"IOHIDEventSystemUserClient"=1,"AUAControlDictionary"=0,"AppleHDAWidgetFactory"=0,"IOHDIXHDDrive"=0,"DIDeviceRequestPool"=0,"AGPM"=1,"AppleSystemPolicy"=1,"IOSurfaceDescriptor"=0,"AppleUSB30Hub"=0,"IO80211AWDLPeer"=0,"IOTimeSyncWiFiControllerAdapter"=0,"AppleIPDormancyHandler"=1,"IOAccelEventMachine2"=0,"IOSlaveRelayCommandPool"=0,"IGGarbageCollector"=0,"DspFunc3ChOutput"=0,"IOAccelBufferMemoryDescriptorPool2"=0,"AppleMCCSControlModule"=1,"IO80211SimpleReporter"=10,"BrightnessRequestEventSource"=0,"IOAccelContextEventFence"=0,"ACMKernelService"=5,"IOUSBHostPipe"=1,"IOPolledFilePollers"=1,"CoreAnalyticsTestUserClient"=0,"RealtekRxPool"=1,"IO80211String"=0,"IOHDIXHDDriveOutKernelUserClient"=0,"IOUSBNotification"=0,"AppleHDAWidgetSTAC9220"=0,"IOEthernetAVBController"=0,"AppleUSBUserHCIPipe"=0,"AppleIntelPAVPEventSource"=0,"AppleHDAMikeyInternal"=0,"IOSkywalkRxSubmissionQueue"=1,"IOSkywalkNetworkKDPPoller"=0,"AppleUSBHostDeviceUserClient"=3,"IOUSBInterfaceUserClient"=1,"IOAccelGPURestartReport2"=0,"IOFramebufferParameterHandler"=1,"IOSurface"=48,"IOGatedOutputQueue"=16,"AppleTDMControlLUN"=0,"AppleUSBRootHubDevice"=1,"com_apple_filesystems_lifs"=1,"IOReportLegend"=2,"AppleHDAFunctionGroupMCP89"=0,"IOTimeSyncPseudoStreamingInterfaceAdapter"=0,"AppleUSBXHCIEndpoint"=15,"IOSurfaceMTLSharedEventFence"=0,"IOHIDEventQueue"=0,"IOSurfaceSendRight"=0,"AppleIntelUSBXHCICommandRing"=1,"IOAccelShared2"=0,"AppleAPICInterruptController"=1,"AppleSMC"=1,"IOSkywalkNetworkController"=0,"IOTimeSyncService"=1,"AppleXsanDriver"=0,"IOCommandPool"=9,"IOBlockStorageDevice"=1,"IGHardwarePerProcessPageTable64"=0,"AGPMHeuristic"=1,"IOPMrootDomain"=1,"IOAccelFenceMachine"=0,"AppleEffaceableStorage"=0,"AUAFeatureUnitDictionary"=0,"AppleUSBNetworkingCommandPool"=0,"IO80211VirtualInterfaceNamer"=1,"IOUSBDeviceUserClient"=1,"OSUserMetaClass"=121,"IOPlatformControl"=0,"KextAuditUserClient"=1,"AirPort_BrcmNIC_Interface"=1,"IOI2CInterfaceUserClient"=0,"AppleHDAFunctionGroupAD1984"=1,"DspFuncControlFreak"=0,"IOHDIXCommandQueue"=0,"_IOOpenServiceIterator"=0,"IOCommandGate"=360,"EventElementCollection"=0,"DspParameter"=146,"IOWorkGroup"=0,"IOUSBMassStorageDriver"=0,"AppleUSBNetworkingHostCommandPool"=0,"IOPMRequestQueue"=2,"IOSkywalkRxCompletionQueue"=1,"IOBlockStorageDriver"=1,"IOWatchdogx86"=1,"DspFuncThermalSpeakerProtection"=0,"AppleHDAWidgetALC262"=0,"IOHIDWorkLoop"=1,"AUASelectorUnitDictionary"=0,"IOBlockStorageServices"=0,"AirPort_BrcmNIC_P2PInterface"=2,"AppleACPIACAdapter"=0,"IOUSBInterfaceIterator"=0,"IODTPlatformExpert"=1,"IOAppleLabelScheme"=0,"AppleHDAControllerUserClient"=0,"IOMbufBigMemoryCursor"=0,"AppleUSBXHCIInterrupter"=1,"AppleUSBXHCICommandRing"=1,"AppleUSBXHCIIsochronousEndpoint"=0,"AppleUSBXHCIPCI"=1,"IOSlaveMemoryBuffer"=0,"IOBluetoothMemoryBlock"=0,"AUAUnitDictionary"=0,"IOTimeSyncLocalClockPort"=0,"IOBluetoothHostControllerTransport"=1,"BroadcomBluetooth20703USBTransport"=1,"IO80211Peer"=1,"RootDomainUserClient"=68,"DspFuncSplineLimiter"=0,"AppleAPFSContainer"=1,"AppleSEPDiscovery"=0,"DspFuncMozartCompressorDualBand"=0,"IONDRV"=1,"AppleSATAExpressPort"=0,"IOPCIDevice"=17,"AppleUSB20XHCIPort"=8,"IOBluetoothInactivityTimerEventSource"=0,"IGAccelTask"=0,"OSNumber"=37731,"IGAccelStatistics"=0,"IOAccelMemoryAllocator2"=0,"AUAOutputTerminalDictionary"=0,"CCFaultReport"=0,"SMCProcessor"=1,"IGHardwareGuC"=0,"AppleHDAFunctionGroupExternalControl_VirtualGPO"=1,"AppleUSBUserHCIPort"=0,"IOTimeSyncTimedEdgeGeneratorUserClient"=0,"IOGDiagnosticGTraceClient"=1,"AppleUSBXHCI"=1,"IOTimeSyncIntervalFilter"=0,"MEIEventSource"=0,"AppleUSBHostPacketFilter"=1,"IOTimeSyncNetworkPort"=0,"AppleIntelCNLUSBXHCI"=0,"ACMFirstResponderKernelService"=1,"AppleHDAFunctionGroup_1002AAA0"=0,"IOUserNotification"=2,"AppleIntelPchSeriesAHCIPort"=4,"IOHIDKeyboardDevice"=0,"IOTimeSyncUnicastLinkLayerPtPPort"=0,"IGHardwareGuCWorkQueue"=0,"IOHDAStream"=2,"AppleGPUWrangler_GPUPostStartWorkItem"=0,"AppleUSBXHCILPT"=0,"AppleUSBAudioStream"=0,"com_apple_AppleFSCompression_AppleFSCompressionTypeDataless"=1,"AGPMHeuristic3"=0,"IOSurfaceSharedEventListener"=0,"AppleUSBXHCITransferRing"=15,"SMCSuperIO"=1,"AppleAPFSSnapshot"=1,"IOWrappedMemoryDescriptor"=0,"AppleHDAFunctionGroupATI_Broadway"=0,"IOUSBHubDevice"=0,"AppleUSBHostDeviceIdler"=4,"IOPMWorkQueue"=1,"IOTimeSyncFilteredService"=0,"AppleIntelFramebufferController"=0,"IGScheduler4"=0,"AGDCBacklightControlNub"=0,"IOGuardPageMemoryDescriptor"=0,"AppleUSB30XHCIPort"=4,"AppleSMBusControllerUserClient"=0,"IOSlaveProcessorUSBHostRelay"=0,"IODeblocker"=0,"AppleRTC"=1,"AppleUSBXHCISPT"=1,"IOTimeSyncWiFiInterfaceAdapter"=0,"IOPlatformCtrlLoop"=0,"IOAccelDeviceShmem"=0,"IOSharedDataQueue"=4,"X86PlatformShim"=1,"IOSyncer"=0,"IGCanonicalRangeAllocator"=0,"AppleGPUWrangler_WorkItem"=0,"IGHardwareRingBuffer"=0,"AppleUSBAudioPlugin"=0,"IORangeAllocator"=2,"HDCP1CLASS"=0,"IOKitRegistryCompatibility"=1,"IOMediaBSDClient"=7,"OSBoolean"=2,"AppleSEPCommand"=0,"OSAction"=34,"AppleUSBXHCIRequest"=36,"IOAccelSubmitter2"=0,"OSAction_IOHIDEventService__SetUserProperties"=0,"IOWorkQueue"=1,"ApplePlatformEnablerUserClient"=0,"CoreAnalyticsUserClient"=1,"DspFuncAutoGainControl"=0,"IOMapper"=0,"LogManagerDevice"=3,"IOUSBMassStorageUFIDriver"=0,"IOPCI2PCIBridge"=4,"IOSurfaceRoot"=1,"AppleACPIInterruptLink"=0,"IOHIDSystem"=1,"IOHIDInterface"=6,"IOUSBInterfaceUserClientV3"=1,"com_apple_BootCache"=1,"AppleHDA8086_9D70Controller"=0,"IOUSBHostStream"=0,"IOHIDDeviceElementContainer"=6,"IOAccelRangeAllocator"=0,"IOUSBController"=1,"IOAccelFIFOChannel2"=0,"AppleHDAFunctionGroupATI_RS730"=0,"AppleHDAWidgetATI_Park"=0,"_IOServiceStateNotification"=0,"AppleBacklightParameterHandler"=1,"AppleACPICPU"=4,"IONetworkInterface"=1,"AppleMCCSControlFamily"=1,"KernelRelay"=0,"IGFence"=0,"IOBluetoothACLMemoryDescriptor"=0,"IOHIDOOBReportDescriptor"=0,"AppleASMediaUSBXHCIStreamingEndpoint"=0,"IONetworkUserClient"=0,"IOReportUserClient"=3,"AppleUserHIDEventService"=4,"DspFunc2To4Splitter"=0,"AppleUSBXHCIPipe"=15,"DspFuncDRC"=1,"IOServiceStateNotificationDispatchSource"=0,"IOSkywalkLegacyEthernet"=0,"IOHDACodecFunction"=2,"IOCharacterDevice"=3,"IOUSBNub"=2,"AppleUSBHostMergeProperties"=1,"_IOConfigThread"=0,"AppleACPIPMC"=0,"IOSkywalkRing"=2,"AppleHDAEngine"=2,"AppleUSBXHCIARRequest"=0,"IOTimeSyncClockManager"=1,"IO80211FlowQueueDatabase"=3,"AppleHDAWidgetGK10X"=0,"AppleUSBAudioDevice"=0,"IGHardwareContext"=0,"IGHardwareResolveContext"=0,"AppleUSBHostController"=1,"IODiskImageBlockStorageDeviceOutKernel"=0,"IOTimeSyncFDPtPPort"=0,"MEIDriverIOEventSource"=0,"AppleSEPXART"=0,"IOUSBMassStorageDriverUFIStorageServices"=0,"IOCPUInterruptController"=1,"AppleHDAFunctionGroupFactory"=0,"IO80211P2PInterface"=1,"IOSkywalkKernelPipeBSDClient"=0,"CoreAnalyticsHub"=1,"IOUserServer"=2,"AppleHDAFunctionGroupALC262"=0,"CCLogPipeUserClient"=4,"AppleIPAppenderUserClient"=0,"PMHaltWorker"=0,"AppleHDATDMDevice"=0,"IGHardwarePageTable"=0,"AppleMCCSUserClient"=0,"IOUserNetworkPacket"=0,"IGStolenMemoryDescriptor"=0,"AppleUSBXHCIFL1100"=0,"IOSlaveCPU"=0,"AppleUpstreamUserClient"=0,"IOAudioTimeIntervalFilter"=0,"ACPI_SMC_PlatformPlugin"=0,"AppleUSBTDMMassStorageClass"=0,"IOBootFramebuffer"=0,"IOHIDResourceDeviceUserClient"=0,"IOInterruptController"=5,"DspFunc"=10,"AppleASMediaUSBXHCI"=0,"SMCPolledInterface"=1,"AppleUSBHostResourcesClient"=1,"IOEthernetInterface"=2,"IOSkywalkPacketPoller"=0,"IOSerialATARequestFIS"=0,"AppleHDAFunctionGroup_80862805"=0,"IOTimeSyncTimeLineFilter"=0,"AppleANS2Controller"=0,"AppleUSBXHCIARIsochronousRequest"=0,"IOMbufLittleMemoryCursor"=0,"AGDCPlugin"=1,"AppleHDATDMBusManager"=0,"AppleUSBHubPolicyMaker"=1,"IGPagePool"=0,"IOConditionLock"=0,"IOGraphicsControllerWorkLoop"=1,"IO80211WorkLoop"=1,"AppleUSBAudioComposite"=0,"AppleDiskImageDevice"=0,"IOUSBUserClientLegacy"=0,"AppleHDAFunctionGroupGK10X"=0,"AppleUSBHostIORequestPool"=15,"IOAccel2DContext2"=0,"AppleUSBHostFrameworkClient"=0,"com_apple_driver_pm_pch_reporter"=1,"DspFuncMultiBandDRC"=1,"IOAccelerator"=0,"IOPlatformPluginLegacy"=0,"IGGCObject"=0,"IOUserResources"=1,"AppleAPFSVolume"=6,"AppleNVMeBuffer"=5,"IOWatchdogUserClient"=1,"IOFenceTransaction"=0,"IOSkywalkStatisticsReporter"=0,"PMTraceWorker"=1,"NVMePMProxy"=1,"AppleUSBXHCISparseRequest"=0,"IOSCSIBlockCommandsDevice"=0,"IO80211QueueCall"=1,"IOAudioControl"=3,"AppleSMBusControllerICH"=0,"ACMT208ProxyKernelService"=0,"IONVMeBlockStorageDevice"=1,"AppleHDAWidgetCS4206"=0,"IOI2CInterface"=0,"IOAccelStatistics2"=0,"IO80211QueueDescriptor"=3,"IODTNVRAMVariables"=0,"AppleHDAHDMI_DPDriver"=1,"AppleHDAFunctionGroupSTAC9220"=0,"IOUSBHostIOSource"=1,"IONetworkController"=1,"OSString"=33981,"CCIOReporterHub"=2,"AppleUSBHub"=1,"IOUserIterator"=10,"ApplePMTGraphicsInformation"=0,"DspFunc2To6Splitter"=0,"AppleMCCSParameterHandler"=1,"IOSortableConfigurationDescriptor"=0,"PMSettingHandle"=4,"AppleMobileFileIntegrityUserClient"=0,"AppleAHCI"=1,"AppleUSBXHCIIsochronousRequest"=5,"OSOrderedSet"=234,"IGAccelCLContext"=0,"AppleUSBXHCIStream"=0,"IOHIDEventDriver"=1,"DspFuncClientGainAdjust"=1,"TSNWiFiControlInterface"=0,"IOAudioStream"=1,"IOStateReporter"=25,"AppleUSBXHCIPPT"=0,"IOSerialBSDClient"=1,"AppleIntelPchSeriesAHCI"=1,"IOAccelContext2"=0,"com_apple_driver_pm_flex_reporter"=1,"AppleAPFSMedia"=1,"IOSurfaceBufferMemoryDescriptorPool"=0,"APFSCryptoContext"=576,"IGAccelGLContext"=0,"IONotifier"=4,"AGPMHeuristic2"=1,"AppleHPET"=1,"IOBluetoothL2CAPMemoryBlock"=0,"AUAADC3ClassSpecificDescriptorFetcher"=0,"AppleUSBPipe"=0,"IOTimeSyncTimeLineFilterIIR128"=0,"IGMappedBuffer"=0,"IOFilterInterruptEventSource"=4,"IOLittleMemoryCursor"=0,"DspFuncGain"=1,"IOUserNetworkPacketBufferPool"=0,"IOHIDPointingDevice"=0,"IOSkywalkTxSubmissionQueue"=1,"AppleUSBXHCIWPT"=0,"AppleSEPIntelIOPNub"=0,"_IOFramebufferNotifier"=4,"IGHardwareRingBufferBlit"=0,"IOBluetoothDataQueue"=0,"IOHDAController"=1,"AppleIntelSlowAdaptiveClockingManager"=1,"AppleUSBHostRequest"=2,"IGHardwareRingBufferVEBox"=0,"IODisplayAssertionUserClient"=0,"IOSKRegion"=280,"IOMedia"=7,"IGAccelMemoryMap"=0,"IO80211VirtualInterface"=1,"AppleUSBAudioDictionary"=0,"IOHistogramReporter"=7,"IOHIDAction"=0,"IOPlatformPluginFamilyPriv"=1,"IONVMeControllerPolledAdapter"=1,"AppleHDAFunctionGroupExternalControlFactory"=0,"IO80211AWDLPeerManager"=1,"IOPerfControlWorkContext"=128,"IGHardwareGlobalPageTable"=0,"IOBluetoothMemoryBlockQueue"=1,"AppleSMBusDevice"=0,"EndpointSecurityDriverClient"=1,"OSSymbol"=19706,"IOSurfaceSharedEventNotificationPort"=0,"AppleUserHIDDevice"=6,"IOSMBusController"=0,"IOAHCIDevice"=0,"IO80211LinkQualityMonitor"=0,"OSEntitlements"=558,"AppleACPIPlatformExpert"=1,"IORegistryPlane"=7,"AirPort_BrcmNIC_Timer"=58,"AppleUSBCDCControl"=0,"AppleUSBHostUserClient"=2,"IOHIDLibUserClient"=0,"IOUSBMassStorageDriverNub"=0,"AppleIntelUSBXHCI"=1,"IGAccelSysMemory"=0,"AppleUSBInterfaceIterator"=0,"IOSlaveEndpoint"=0,"AppleHDAFunctionGroupExternalControl_GPIO"=2,"AppleSMBusController"=0,"CCDataPipeBlobOS"=0,"IOInterruptEventSource"=32,"AppleUSBXHCIInterrupterMSI"=3,"IOSkywalkPacketBufferPool"=1,"ACPI_SMC_GPU_CtrlLoop"=0,"IOAccelRemoteMemory"=0,"AudioAUUCDriver"=1,"AppleUSBUserHCI"=0,"IO80211ServiceRequestDescriptor"=0,"OSObject"=120,"IOBluetoothSerialManager"=1,"AppleHDAMikeyInternalCS8409"=0,"IGHardwarePerProcessPageTable"=0,"IOHDIXController"=1,"IOStateNotificationItem"=3,"TSNAssistedInterface"=0,"IOMbufNaturalMemoryCursor"=2,"IOWatchdog"=1,"AppleHDAPathSet"=4,"IOKDP"=0,"CCIOReporterDataStream"=1,"IOSlaveRelayEndpoint"=0,"IOFence"=0,"IO80211AssociationJoinSnapshot"=1,"IOAccelTraceStreamConnection"=0,"AppleUSBNetworkingCommand"=0,"IOGraphicsDevice"=1,"IOUSBControllerListElement"=0,"AppleNVMeRequest"=256,"IOResources"=1,"AppleUSB20Hub"=1,"IGHardwarePerProcessPageTable32"=0,"AUAMixerUnitDictionary"=0,"IOAccelNamespace"=0,"AppleHDAWidgetAD1988"=0,"IOGraphicsSystemWorkLoop"=1,"DspFuncMultiBandCompressor"=1,"GMetricsRecorder"=0,"DIDeviceCreatorUserClient"=0,"IOSCSIPeripheralDeviceNub"=0,"RSNSupplicant"=0,"AppleUSBXHCIARRequestPool"=0,"IOSurfaceDeviceCache"=0,"IOAccelLegacyDisplayPipe"=0,"AGPMController"=1,"AppleUSBXHCIRequestPool"=2,"CoreAnalyticsPipe"=1,"AppleGraphicsDeviceControlClient"=1,"IGGuC"=0,"IOUSBBus"=1,"IGHardwareRingBufferMain"=0,"IOServicePM"=102,"AppleUSBLegacyDeviceUserClient"=0,"IOBigMemoryCursor"=0,"AppleBusControllerCS8409"=0,"TSNInterface"=0,"IGAccelVideoContextVEBox"=0,"ACMRestrictedModeKernelService"=1,"AppleUSB30CameraKitHub"=0,"AppleUSBHostBusCurrentPool"=0,"AppleHDAWidgetMCP89"=0,"IOMemoryDescriptor"=2,"AppleTDMAKSServices"=0,"IOAccelGLDrawableUserClient"=0,"IOTimeSyncTimeSyncTimePort"=0,"AppleIntelLpssGspi"=0,"AppleHDAFunctionGroupATI_RS780"=0,"IOHIDActionQueue"=0,"IOUSBInterfaceUserClientV2"=1,"IODMAController"=0,"AppleUSBInterface"=11,"IGAccelFIFOChannel"=0,"IOUSBControllerV3"=1,"AppleGraphicsControl"=0,"AppleS3XController"=0,"IOBluetoothSCOMemoryDescriptorRetainer"=0,"EventQueue"=0,"AppleHDATDMBusManagerCS8409"=0,"AGPMEventSource"=1,"IOSystemStateNotification"=1,"IGFenceAllocator"=0,"DspFuncEQ"=2,"IOCatalogue"=1,"IOWorkLoop"=56,"AppleSEPEndpointService"=0,"AppleAPFSMediaBSDClient"=1,"IODataQueue"=1,"AppleUSBUserHCIRequestPool"=0,"CCIOReporterLogStream"=1,"IOHIDDevice"=1,"ACMPersistentStoreKernelService"=1,"IOHDACodecDriver"=2,"IOSkywalkNetworkPacket"=1,"AppleHDAWidgetATI_RS730"=0,"IOBluetoothL2CAPChannel"=0,"CCStream"=2,"AppleUSBHostFrameworkInterfaceClient"=0,"AppleHDAWidgetATI_RS780"=0,"AppleIntelHDCP"=0,"IOHIDElement"=1,"_IOMemoryDescriptorMixedData"=1029,"IO80211InfraInterface"=1,"IOReportHub"=1,"DspFunc6ChOutput"=0,"IO80211P2PDaemonUserClient"=0,"IO80211ScanManager"=1,"IGAccelDevice"=0,"IOEthernetController"=2,"DspFuncStereoEnhancer"=0,"IOSlowAdaptiveClockingDomain"=0,"IOTimerEventSource"=238,"AppleHDAFunctionGroupCS8409"=0,"CryptoBufferDescriptor"=576,"IOSerialDriverSync"=0,"IOPCIConfigurator"=1,"com_apple_filesystems_hfs_encodings"=1,"AppleUSB20InternalIntelHubPort"=0,"Stopwatch"=10,"IO80211NetBootNub"=0,"IOTimeSyncEthernetConcreteControllerAdapter"=0,"IOSlaveRelayCommand"=0,"DspFunc2WayCrossover"=0,"CCLogPipe"=4,"AppleSMCClient"=2,"IOUserNetworkMemorySegment"=0,"IGHardwareBlit2DContext"=0,"AppleUSBXHCIFL1100CommandRing"=0,"AppleHDAWidgetGT216"=0,"IGAccelTraceStream"=0,"IOServiceMessageUserNotification"=152,"IOTimeSyncUserClient"=1,"AppleXsanScheme"=0,"AppleTDMAKSDriver"=0,"IOReporter"=3,"OSObjectWrapper"=0,"DspFuncVolume_3ch"=0,"AppleUSBHostBusCurrentClient"=9,"hv_vmx_vma_t"=0,"IOMultiMemoryDescriptor"=0,"IOAccelDrawable2"=0,"IOPlatformPluginFamily"=1,"IOSCSILogicalUnitNub"=0,"AUAInputTerminalDictionary"=0,"AppleLIFSUserClient"=0,"AUAStreamDictionary"=0,"AppleHDAWidget_80862807"=7,"IOTimeSyncEthernetControllerAdapter"=0,"IOSCSIHierarchicalLogicalUnit"=0,"IGHardwareRingBufferMedia"=0,"CamelliaBase"=0,"AppleDiskImagesController"=1,"AppleHDATDMDeviceFactory"=0,"AppleSEPDeviceService"=0,"IOTimeSyncClockMapping"=1,"AppleIntelMEClientController"=0,"IOAccelAllocationInfo"=0,"KDIURL"=0,"AGPMHeuristic1"=0,"IOPanicPlatform"=0,"IODMAEventSource"=0,"IOSCSIMultipathedLogicalUnit"=0,"IOPlatformDevice"=3,"AppleNVMeSMARTUserClient"=0,"AppleHDAWidgetCS4208"=0,"IntelGEN9XMemoryManager"=0,"DspFuncSum"=0,"AppleUSBHostDARTDMACommand"=0,"DspFuncStereoToMono"=0,"AppleUSB20CameraKitHub"=0,"IOUserNetworkEthernet"=0,"AppleHDATDMAmpSSM3515"=0,"AppleUSBHostResourcesTypeC"=0,"AppleUSBAudioEngine"=0,"AppleHDAAudioSelectorControlDP"=0,"CCCapture"=0,"AppleUSBHostFrameworkDeviceClient"=0,"IOSurfaceWiredSendRight"=0,"IO80211RangingManager"=1,"IOUSBMassStorageUASDriverCommand"=0,"IOSkywalkController"=0,"IOAudioControlUserClient"=22,"DspBuffer"=8,"IOStateNotificationListener"=0,"IOAudioEngine"=1,"OSSerialize"=1,"ALCUserClient"=0,"AppleUSBDescriptorCache"=4,"IOSurfaceSharedEventReference"=0,"IOAudioDevice"=1,"OSKext"=485,"IOAccelCommandBufferPool2"=0,"ApplePMC"=1,"AppleUSBDescriptor"=17,"AppleSMBIOS"=1,"AppleGPUWrangler_GPU"=1,"com_apple_driver_pm_msr_reporter"=1,"IOSkywalkTxCompletionQueue"=1,"IGTelemetryUsage"=0,"SMCWatchDogTimer"=1,"WhateverGreen"=1,"AUAClockMultiplierDictionary"=0,"IOTimeSyncUnicastLinkLayerEtEPort"=0,"AppleHDAFunctionGroupAD1988"=0,"AppleUSBHostBouncedDMACommand"=0,"AGDPClientControl"=0,"IO80211InterfaceMonitor"=4,"_IOServiceJob"=0,"NVMeFix"=1,"IOPMPowerStateQueue"=1,"AppleEmbeddedHIDEventService"=0,"IOUserNetworkPacketQueue"=0,"OSIterator"=2,"hv_vcpu_t"=0,"IOAccelerationUserClient"=1,"IOBluetoothTimerEventSource"=0,"AppleUSBHostBusCurrentAllocator"=15,"IO80211RangingManagerExt"=0,"IOMemoryMap"=738,"DspFuncDelay"=0,"CCDataStream"=3,"IOAudioToggleControl"=10,"AppleSEPTesting"=0,"com_apple_driver_pmtelemetry"=1,"SCSITask"=0,"IOBluetoothL2CAPSupervisoryFrameMemoryBlock"=0,"IOHDIXHDDriveOutKernel"=0,"AppleUSBXHCIDevice"=4,"IOUSBMassStorageCBIDriver"=0,"IOUserUserClient"=2,"AppleNVMeController"=0,"IGHardwareRenderCommandStreamer5"=0,"IO80211Controller"=1,"AppleMobileFileIntegrity"=1,"AppleHDAEngineUserClient"=0,"AUAExtensionUnitDictionary"=0,"IOTimeSyncNotifier"=0,"AGDCBacklightControl"=0,"AppleICH8AHCI"=0,"IGHardwareExtendedContext"=0,"AppleHDAFunctionGroupMCP79"=0,"X86PlatformPlugin"=1,"IOPCIDiagnosticsClient"=0,"IOHIDParamUserClient"=5,"IOPCIBridge"=2,"AppleASMediaUSBXHCIIsochronousRequestPool"=0,"IOBluetoothPacketLogger"=1,"AppleEffaceableStorageUserClient"=0,"IORegistryIterator"=0,"OSData"=4678,"RTL8111"=1,"IOHDIXCommandPool"=0,"IOGraphicsAccelerator2"=0,"TransducerState"=0,"PMAssertionsTracker"=1,"IOOutputQueue"=1,"AppleSEPUserClient"=0,"EndpointSecurityExternalClient"=0,"AppleUSBHostDMACommand"=0,"AppleEmbeddedKeyboard"=0,"IGHwCsStatsTracker"=0,"DspFuncCrossover"=1,"IGAccelVideoContext"=0,"IOSCSIPeripheralDeviceType00"=0,"IO80211PeerManager"=1,"IOHDIXHDDriveNub"=0,"AppleKeyStoreCommand"=2,"AppleNVMeRequestTimer"=1,"AppleACPIPlatformUserClient"=0,"IOHIDKeyboardEventDevice"=0,"IOSkywalkLegacyEthernetInterface"=0,"IOSCSITargetDevice"=0,"AppleBacklightDisplay"=0,"IOSlaveProcessorRelay"=0,"IORootParent"=1,"AppleUSB20HostController"=0,"AppleASMedia1042USBXHCI"=0,"DspFuncMozartCompressor"=0,"com_apple_driver_pm_cstate_reporter"=1,"IO80211PeerMonitor"=1,"NVHDAEnabler"=0,"AppleUSBAudioControlInterface"=0,"PMSettingObject"=4,"IODispatchSource"=0,"TSNBSDInterface"=0,"AppleUSBHostPortInterruptEventSource"=15,"IOUserNetworkRxSubmissionQueue"=0,"AppleKeyStore"=1,"AppleACPIPCI"=1,"IOUSBHostInterfaceIterator"=0,"AppleGPUWrangler_MatchNotificationWorkItem"=0,"IOPMinformee"=97,"IOUSBCommand"=0,"AppleUSBHostDMABufferMemoryDescriptor"=18,"IOPMPowerSource"=0,"IOAccelLegacySurface"=0,"IOTimeSyncReverseSync"=0,"hv_vmx_space_t"=0,"IOSlowAdaptiveClockingManager"=1,"EndpointSecurityDriver"=1,"IOTimeSyncEdgeTimeCapture"=0,"IOUSBLog"=1,"DspFuncLimiter"=0,"CCPipeUserClient"=2,"AppleUSBHostResourcesBusPowerClient"=6,"IOTimeSyncTimedEdgeGenerator"=0,"AppleHDAMikeyInternalFactory"=0,"AppleSEPManager"=0,"IOBluetoothDevice"=1,"AppleBusPowerController"=0,"DspFuncWithSharedMemory"=0,"IOTimeSyncgPTPManager"=0,"AppleIntelDisplayPath"=0,"IODisplayParameterHandler"=3,"AppleIntelPanelA"=1,"IOAccelSharedNamespace2"=0,"IOBufferMemoryDescriptor"=148,"AppleUSBXHCILPTH"=0,"AppleACPIButton"=2,"IOAccelDisplayPipe"=0,"AppleHDADriverUserClient"=0,"CCPipe"=2,"IOHIDEventServiceUserClient"=6,"AppleHDAWidgetALC885"=0,"AppleSystemPolicyUserClient"=1,"AppleHDAWidgetCS8409"=0,"DspFunc2Dot1Crossover"=0,"DspFuncBeam2"=0,"AppleUSBHostInterfaceUserClient"=2,"IOPolledInterface"=4,"IGMemoryManager"=0,"IONDRVDevice"=0,"IOAccelMemory"=0,"IOTimeSyncTimeLineFilter128"=0,"IGHardwareCommandStreamer5"=0,"OSKextSavedMutableSegment"=6,"IOUserSerialUserClient"=0,"IOHIDElementContainer"=1,"AppleUSBDevice"=5,"IOPlatformExpertDevice"=1,"IOTimeSyncEthernetLegacyInterfaceAdapter"=0,"IOUSBHubPolicyMaker"=1,"IOHIPointing"=0,"IOBluetoothHCIController"=1,"IOTimeSyncFDEtEPort"=0,"AudioAUUC"=0,"AppleAPFSContainerScheme"=1,"IONetworkData"=21,"IOAccelLegacyDisplayMachine"=0,"IOAudioLevelControl"=4,"AUAClockSourceDictionary"=0,"AppleUSBXHCISPTLP"=0,"IOECStateNotifier"=0,"IOUSBCommandPool"=0,"IOTimeSyncAWDLInterfaceAdapter"=0,"AppleS1XController"=0,"AUAProcessingUnitDictionary"=0,"IGWorkQueueAk"=0,"AppleAPFSVolumeBSDClient"=6,"IO80211FlowQueue"=0,"AppleHDADriver"=2,"AppleImage4UserClient"=0,"OSAction_IOHIDEventService__SetLED"=0,"IOPlatformPluginDevice"=2,"AppleTDMAKSCommand"=0,"IODTNVRAMDiags"=0,"IOKernelDebugger"=0,"IOBacklightDisplay"=0,"IODispatchQueue"=16,"CoreAnalyticsMessenger"=0,"AppleFIVRDriver"=0,"IONetworkMedium"=13,"IODisplayConnect"=1,"AppleAHCIPortPolledAdapter"=0,"ACPI_SMC_PluginUserClient"=0,"IOSkywalkCloneableNetworkPacket"=0,"IOHIDResource"=1,"IOTimeSyncTimeLineFilterIIR"=0,"AppleHDAWidgetATI_RS710"=0,"AGPMHeuristic0"=0,"IGAccelDisplayMachine"=0,"ALCUserClientProvider"=0,"AppleNVMeTranslationSMARTUserClient"=0,"BroadcomBluetoothHostControllerUSBTransport"=1,"AppleHDAWidgetWM8800"=0,"AppleSATLSMARTUserClient"=0,"AppleUSBCDCCompositeDevice"=0,"AppleBSDKextStarter"=1,"IOTimeSyncPort"=0,"IOUSBRootHubDevice"=0,"AppleUSBXHCISparseRequestPool"=0,"IOSlaveRelayActionCommand"=0,"IOHIDPointingEventDevice"=0,"IGScheduler5"=0,"IOHIDDeviceShim"=0,"AppleSCSISubsystemGlobals"=1,"IGAccelEventMachine"=0,"AppleHDAWidget_1002AAA0"=0,"IOTimeSyncTimeOfDayPort"=0,"IOAHCIPort"=1,"IOTimeSyncgPTPManagerUserClient"=0,"IOBluetoothHostControllerUARTTransport"=1,"IOBluetoothObject"=1,"IOBluetoothACPIMethods"=1,"OSMetaClass"=0,"AppleUSBXHCIARIsochronousRequestPool"=0,"KernelRelayEndpoint"=0,"DspFuncVolume"=1,"AppleImage4"=1,"AppleGraphicsDeviceControl"=1,"IOAccelDisplayPipeGammaTable2"=0,"CCDataPipeBlobOD"=0,"IOUSBControllerV2"=1,"IOHIDPointing"=0,"IOAccelSurface"=0,"IOAudioSelectorControl"=2,"DspFuncAudioMeter"=0,"IOUserSerial"=1,"IOUserNetworkTxSubmissionQueue"=0,"CCDataSession"=0,"IO80211P2PSteeringManager"=1,"IOSKMapper"=50,"IOSCSIProtocolServices"=0,"IOHIDEventDummyService"=0,"IOPlatformPluginThermalProfile"=0,"AppleEFINVRAM"=1,"IOKitDiagnostics"=1,"IOTimeSyncDomain"=0,"AirPort_BrcmNIC"=1,"IODTNVRAM"=1,"IOHIDEventServiceQueue"=7,"OSValueObject"=4,"AppleUSBXHCITDPool"=1,"IO80211P2PDFSProxyManager"=1,"AppleUSBHostDMACommandPool"=1,"com_apple_driver_pm_reporter"=8,"IOSurfaceMemoryRegion"=0,"IGSharedMappedBuffer"=0,"AppleRTCUserClient"=2,"IOAccelDisplayPipeUserClient2"=0,"IO80211SkywalkInterface"=1,"DspFuncXTC"=0,"AppleUSBAudioIsocPipe"=0,"IO80211P2PSupervisor"=1,"AppleHDAWidgetMCP79"=0,"AppleSSE"=1,"IOBluetoothHIDChannel"=0,"hv_vatpic_t"=0,"hv_vm_t"=0,"IOPMRequest"=0,"IOECTimeSyncHandler"=0,"IOAccelMemoryMap"=0,"IOHIKeyboard"=0,"IOHIDUserDevice"=0,"AppleGPUWrangler_BusyInterestWorkItem"=0,"IGAccelResource"=0,"AppleHDATDMAmpTAS5758L"=0,"AppleMCCSControlCello"=0,"AppleHDAFunctionGroupATI_Park"=0,"AUAASEndpointDictionary"=0,"AppleXsanDevice"=0,"IOSurfaceSharedEvent"=0,"IORS232SerialStreamSync"=0,"IOService"=165,"IOBluetoothHostControllerPCIeTransport"=1,"IOUserServerCheckInToken"=2,"AppleHDAWidget_10DE0014"=0,"IOBluetoothWorkLoop"=0,"ACMAccessoryCacheKernelService"=1,"AppleIntelMEIDriver"=0,"IOHIDEventRepairDriver"=0,"AppleHDAFunctionGroup_10DE0014"=0,"ACPI_SMC_Idle_CtrlLoop"=0,"IOAccelBlockFencePort2"=0,"IOSKMemoryBuffer"=277,"IOTimeSyncUnicastUDPv4EtEPort"=0,"KextAudit"=1,"PMOBJECT"=3,"IOAccelSysMemory"=0,"AppleSMCFamily"=1,"AppleIPAppender"=1,"IOFramebuffer"=1,"AppleUSBXHCIIsochronousTransferRing"=0,"IOPMCompletionQueue"=1,"AppleNVMeRequestPoolPreTagReserve"=0,"AppleSEPCommandPool"=0,"DspFuncVirtualization"=1,"IOTimeSyncUserFilteredService"=0,"IOPlatformStateSensor"=0,"IOBluetoothHostControllerUSBTransport"=1,"AppleHV"=1,"AppleCredentialManagerUserClient"=3,"AppleFileSystemDriver"=0,"mDNSOffloadUserClient"=0,"IOUSBHostInterfaceLegacyIterator"=0,"AppleUSBHostPort"=2,"PassthruInterruptController"=0,"CCDataPipeUserClient"=3,"AppleUSBUserHCICommandQueue"=0,"AppleHDAWidget"=2,"IOAccelMemoryInfoUserClient"=0,"IOFDiskPartitionScheme"=0,"com_apple_filesystems_hfs"=1,"IODataQueueDispatchSource"=0,"AppleHDAFunctionGroupCS4206"=0,"OSAction_IOHIDDevice__CompleteReport"=0,"AppleTDMEffaceableNORDriver"=0,"AppleUSBXHCITR"=0,"BanksiaTcon"=0,"AppleUSBUserHCIRequest"=0,"AppleUSBXHCIStreamingEndpoint"=0,"AppleHDACodecGeneric"=2,"AppleGPUWrangler_DeferredReleaseWorkItem"=0,"AirPort_Brcm43xxSkywalkPacketBufferPool"=1,"IOUSBMassStorageInterfaceNub"=0,"AppleSSEUserClient"=0,"KernelRelayHost"=0,"IGAccelBlockFence"=0,"IOAccelResource2"=0,"IOPMPowerSourceList"=0,"AppleHDAEngineOutputDP"=0,"OSAction_IOUserClient_KernelCompletion"=0,"AppleUSB20InternalSMSCHub"=0,"AUAEndpointDictionary"=0,"mDNSHandoff"=0,"AppleVTDDeviceMapper"=0,"IOAccelTraceStream2"=0,"IOTimeSyncEthernetSoftDMAInterfaceAdapter"=0,"AppleHDAStream"=3,"AppleAMDUSBXHCIPCI"=0,"IOUSBPipe"=0,"AppleACPICPUInterruptController"=1,"IGHardwareDisplayContext"=0,"IOAVBControllerHelper"=0,"AppleSEPEndpoint"=0,"AppleVTD"=0,"IOPerfControlClient"=1,"VirtualSMC"=1,"EupDSP"=1,"Lilu"=1,"AppleBusControllerFactory"=0,"IOPlatformExpert"=1,"IOUserEthernetController"=0,"IOTimeSyncEthernetPort"=0,"IOAccelDisplayPipePostCSCGammaVID"=0,"com_apple_driver_pm_uncore_reporter"=1,"TSNWiFiInterface"=0,"AppleUSBController"=1,"IOTimeSyncUserFilteredServiceUserClient"=0,"IOPartitionScheme"=2,"IOTimeSyncIntervalFilter128"=0,"AppleAHCIPolledAdapter"=1,"ACPI_SMC_CtrlLoop"=0,"IOSlaveFirmware"=0,"AppleASMedia3142USBXHCI"=0,"IOAccelExternalEvent"=0,"IOHIDUserClient"=1,"LogManager"=1,"IOACPIPlatformExpert"=1,"hv_vlapic_t"=0,"IOAccelSharedEventFence"=0,"IOAccelVideoContext2"=0,"com_apple_driver_pm_cpu_mbox"=81,"IOUSBControllerIsochEndpoint"=0,"IOTimeSyncEthernetModernInterfaceAdapter"=0,"AppleIntelPAVP"=0,"DspFuncLoudness"=1,"IOSurfaceDeviceMemoryRegion"=0,"IOServiceCompatibility"=3,"IOHIDEventService"=2,"IOAudioTimeIntervalFilterFIR"=0,"AppleASMediaUSBXHCIIsochronousRequest"=0,"IOTimeSyncIntervalFilterIIR128"=0,"AirPort_Brcm43xxSkywalkPacket"=4352,"IOAccelDisplayPipePreCSCLinearizationVID"=0,"IOUserEthernetInterface"=0,"IOAudioPort"=0,"IOInterruptDispatchSource"=0,"IOSkywalkPacketBuffer"=128,"IOHIKeyboardMapper"=0,"AppleUSBBusPowerClient"=0,"AppleSMBusPCI"=0,"OSAction_IOHIDEventService__CopyEvent"=0,"IOTimeSyncUnicastUDPv6EtEPort"=0,"ACMBridgeKernelService"=0,"KRActionCommandPool"=0,"IOUSBHostInterface"=11,"IOTimeSyncIntervalFilterIIR"=0,"hv_vmx_vcpu_t"=0,"IOAHCIPortMultiplier"=0,"com_apple_driver_pm_msr_limits_reporter"=1,"AppleGPUWrangler"=1,"IGHardwareCommandStreamer4"=0,"OSArray"=10252,"IOGeneralMemoryDescriptor"=135,"IOSkywalkBSDClient"=1,"IOSCSICommandGate"=0,"IOUSBIsocCommand"=0,"IOEthernetAVBInterface"=0,"IOAccelSurfaceMTL"=0,"IOSlaveProcessor"=0,"IO80211FlowQueueLegacy"=0,"IGAccelSegmentResourceList"=0,"DIDeviceIOUserClient"=0,"AppleUSBHubPort"=1,"IO80211ControllerMonitor"=1,"IOTimeSyncClockTestUserClient"=0,"IOUSBWorkLoop"=1,"AppleUSB20HubExpressCardPort"=0,"IOSurfaceClient"=48,"IOAudioEngineEntry"=0,"com_apple_driver_pm_ltr_reporter"=1,"IOConfigurationDescriptorOrderedSet"=0,"AppleBusController"=0,"AHCIRequest"=128,"AppleIntelICLUSBXHCI"=0,"MEICompletion"=0,"AppleGraphicsDeviceControlPlugin"=1,"IOCancelationWrapper"=0,"IO80211CommandQueue"=10,"DspFuncManager"=2,"IOAccelExternalEventFence"=0,"AppleUSB20XHCITypeCPort"=0,"DspFuncSplitBand"=0,"IOBootNDRV"=1,"IOHIDElementPrivate"=2346,"AppleHDAPath"=4,"AppleSSEInterface"=1,"AGDCPluginDisplayMetrics"=1,"IOHITablet"=0,"AUAClockSelectorDictionary"=0,"AppleTDMBlockStorageServices"=0,"AirPort_Brcm43xxLLSkywalkInterface"=1,"AppleACPIEventController"=1,"IOFramebufferUserClient"=1},"IOMalloc allocation"=42518131}
+    | |     "device-id" = <0f190000>
+    | +-o IGPU@2  <class IOPCIDevice, id 0x1000001d3, registered, matched, active, busy 0 (386 ms), retain 28>
+    | | |   "compatible" = <"pci17aa,3118","pci8086,1912","pciclass,030000","GFX0","IGPU">
+    | | |   "attached-gpu-control-path" = "IOService:/AppleACPIPlatformExpert/PCI0@0/AppleACPIPCI/IGPU@2/IONDRVFramebuffer/AGPM"
+    | | |   "device-id" = <12190000>
+    | | |   "AAPL,ig-platform-id" = <ffffffff>
+    | | |   "device-id" = <2fa10000>
+    | |     "device-id" = <3aa10000>
+    | | |   "device-id" = <02a10000>
+    | | |   "device-id" = <14a10000>
+    | |       "device-id" = <29520000>
+    | | |   "device-id" = <15a10000>
+    | |       "device-id" = <68810000>
+    | | |   "device-id" = <16a10000>
+    | |       "device-id" = <a0430000>
+    | | |   "device-id" = <18a10000>
+    | |   |   "device-id" = <65570000>
+    | | |   "device-id" = <43a10000>
+    | |     "device-id" = <21a10000>
+    | |     "device-id" = <70a10000>
+    |       "device-id" = <23a10000>
+=== previous boot kernel graphics logs (last 2h) ===
+Timestamp               Ty Process[PID:TID]
+2026-12-23 04:18:10.982 Df kernel[0:2a5] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-23 04:18:11.235 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-23 04:18:13.220 Df kernel[0:75] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-23 04:18:13.671 Df kernel[0:75] PMRD: IODisplayWrangler tag flags 100
+2026-12-23 04:18:13.671 Df kernel[0:75] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-12-23 04:18:13.671 Df kernel[0:75] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-12-23 04:18:13.945 Df kernel[0:3f0] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict IGPU
+2026-12-23 04:18:13.945 Df kernel[0:3f0] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU IGPU.
+2026-12-23 04:18:13.945 Df kernel[0:3f0] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 04:18:13.945 Df kernel[0:3f0] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 04:18:13.945 Df kernel[0:3f0] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][start                   ] GPU = IGPU Initialized, Control ID 16
+2026-12-23 04:18:14.285 E  kernel[0:278] (Sandbox) Sandbox: softwareupdated(55) deny(1) nvram-get ForceDisplayRotationInEFI
+2026-12-23 04:18:16.130 Df kernel[0:75] PMRD: .Display_boot tag flags 200
+2026-12-23 04:18:16.130 Df kernel[0:75] PMRD: Added .Display_boot to system sleep preventers list (Total 1)
+2026-12-23 04:18:16.130 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-23 04:18:16.643 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-22 20:18:56.333 Df kernel[0:75] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-22 20:18:56.599 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-22 20:19:05.397 Df kernel[0:75] PMRD: IODisplayWrangler tag flags 100
+2026-12-22 20:19:05.398 Df kernel[0:75] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-12-22 20:19:05.398 Df kernel[0:75] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-12-22 20:19:05.752 Df kernel[0:576] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict IGPU
+2026-12-22 20:19:05.752 Df kernel[0:576] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU IGPU.
+2026-12-22 20:19:05.752 Df kernel[0:576] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-22 20:19:05.752 Df kernel[0:576] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-22 20:19:05.752 Df kernel[0:576] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][start                   ] GPU = IGPU Initialized, Control ID 16
+2026-12-22 20:19:05.754 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:06.067 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:06.090 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:06.093 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:06.093 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:06.215 Df kernel[0:75] PMRD: .Display_boot tag flags 200
+2026-12-22 20:19:06.215 Df kernel[0:75] PMRD: Added .Display_boot to system sleep preventers list (Total 1)
+2026-12-22 20:19:06.215 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-22 20:19:07.158 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:08.349 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:13.127 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:23.541 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:23.746 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:28.875 E  kernel[0:381] (Sandbox) Sandbox: softwareupdated(44) deny(1) nvram-get ForceDisplayRotationInEFI
+2026-12-22 20:19:47.800 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:49.313 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:53.129 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:53.402 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:19:55.569 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:19:58.474 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:20:06.624 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:20:13.210 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:20:20.481 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:20:43.807 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:20:45.097 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:21:26.279 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:21:28.541 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:22:00.515 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:22:00.516 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:22:01.125 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:22:01.126 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:22:01.194 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:22:01.194 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:22:02.638 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-22 20:22:05.192 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-22 20:22:08.313 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-22 20:22:08.718 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:04.412 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:04.516 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:05.755 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:06.046 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:08.208 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:08.514 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:09.856 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:10.455 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:13.534 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:17.170 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:18.166 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:18.251 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:19.444 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:19.625 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:23.461 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:24.257 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:24.257 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:24.382 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:26.170 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:28.349 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:29.551 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:30.657 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:32.719 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:33.084 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:34.266 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:36.891 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:38.296 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:54.458 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:55.659 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:56.347 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:23:58.767 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:23:59.921 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:24:01.085 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:24:07.212 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:24:13.322 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:24:16.509 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:24:16.513 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:24:16.759 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-23 12:24:17.218 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:24:17.218 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:24:20.026 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-23 12:24:21.203 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-23 12:24:21.203 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:24:24.789 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:24:38.220 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:24:42.540 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:24:42.852 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:25:53.653 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:25:56.195 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:25:57.349 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:26:10.068 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:26:12.242 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:27:32.330 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:27:33.546 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:27:33.849 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:27:39.298 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:27:39.299 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:27:42.637 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:07.068 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:28:09.317 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:21.799 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:28:23.086 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:32.555 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:28:33.776 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:34.735 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:28:36.903 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:43.607 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:28:44.786 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:49.733 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:28:49.754 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:28:50.056 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-23 12:38:34.575 Df kernel[0:75] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-23 12:38:35.225 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-23 12:38:37.870 Df kernel[0:75] PMRD: IODisplayWrangler tag flags 100
+2026-12-23 12:38:37.870 Df kernel[0:75] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-12-23 12:38:37.870 Df kernel[0:75] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-12-23 12:38:38.198 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:38:38.202 Df kernel[0:543] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict IGPU
+2026-12-23 12:38:38.202 Df kernel[0:543] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU IGPU.
+2026-12-23 12:38:38.202 Df kernel[0:543] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 12:38:38.202 Df kernel[0:543] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 12:38:38.202 Df kernel[0:543] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][start                   ] GPU = IGPU Initialized, Control ID 16
+2026-12-23 12:38:39.996 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:38:40.047 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:38:40.047 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:38:40.048 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:38:40.553 Df kernel[0:75] PMRD: .Display_boot tag flags 200
+2026-12-23 12:38:40.553 Df kernel[0:75] PMRD: Added .Display_boot to system sleep preventers list (Total 1)
+2026-12-23 12:38:40.553 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-23 12:38:41.369 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:38:42.037 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:38:42.038 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:38:41.840 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:38:44.288 E  kernel[0:3e9] (Sandbox) Sandbox: softwareupdated(97) deny(1) nvram-get ForceDisplayRotationInEFI
+2026-12-23 12:38:45.403 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:38:50.513 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:38:58.291 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:38:58.291 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:39:01.610 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:39:14.031 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:39:16.244 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:39:17.431 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:39:18.003 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:39:19.240 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:39:20.505 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:39:21.738 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:39:26.680 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:39:28.965 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:40:06.320 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:40:07.316 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:40:39.681 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:40:39.682 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:40:40.035 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-23 12:40:40.220 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:40:40.223 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:40:41.506 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-23 12:42:07.589 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:42:24.647 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:42:24.903 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:42:53.500 Df kernel[0:75] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-23 12:42:54.103 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-23 12:42:56.918 Df kernel[0:75] PMRD: IODisplayWrangler tag flags 100
+2026-12-23 12:42:56.918 Df kernel[0:75] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-12-23 12:42:56.918 Df kernel[0:75] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-12-23 12:42:57.162 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:42:57.164 Df kernel[0:53a] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict IGPU
+2026-12-23 12:42:57.164 Df kernel[0:53a] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU IGPU.
+2026-12-23 12:42:57.164 Df kernel[0:53a] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 12:42:57.164 Df kernel[0:53a] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 12:42:57.164 Df kernel[0:53a] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][start                   ] GPU = IGPU Initialized, Control ID 16
+2026-12-23 12:42:57.423 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:42:57.450 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:42:57.450 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:42:57.451 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:42:57.802 Df kernel[0:75] PMRD: .Display_boot tag flags 200
+2026-12-23 12:42:57.803 Df kernel[0:75] PMRD: Added .Display_boot to system sleep preventers list (Total 1)
+2026-12-23 12:42:57.803 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-23 12:42:59.768 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:03.695 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:03.695 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:01.708 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:01.716 E  kernel[0:3fd] (Sandbox) Sandbox: softwareupdated(97) deny(1) nvram-get ForceDisplayRotationInEFI
+2026-12-23 12:43:01.925 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:06.263 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:08.266 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:08.266 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:09.185 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:10.243 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:11.015 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:11.046 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:11.894 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:43:13.413 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:43:14.047 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:44:21.260 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:44:24.274 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:44:24.276 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:44:25.282 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:44:26.170 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:44:31.228 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:44:31.360 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:44:58.795 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:44:59.897 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:45:01.377 Df kernel[0:75] PMRD: aggressiveness changed: system 1->1, display 10
+2026-12-23 12:45:02.186 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:45:02.187 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:48:02.085 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:56:24.690 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:56:25.463 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:56:26.663 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:56:34.230 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:56:35.333 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:56:37.001 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:56:38.183 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:57:15.306 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:57:15.639 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 12:58:45.942 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 12:58:46.450 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:00:08.109 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:00:08.111 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:00:08.523 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-23 13:00:49.143 Df kernel[0:75] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-23 13:00:49.755 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-23 13:00:52.436 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] In FB driver start
+2026-12-23 13:00:52.437 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Found bootpipe - fb0 using Port A (BootPipe=0)
+2026-12-23 13:00:52.437 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] System booted on pipe 0 at 8413591
+2026-12-23 13:00:52.437 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] Boot plane config : enable 1 pipe gamma enable 0 source pixel format 4 pipe csc 0 tiling 0
+2026-12-23 13:00:52.437 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] Boot plane size : 1599 x 899
+2026-12-23 13:00:52.437 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] Boot pipe source size : 1599 x 899
+2026-12-23 13:00:52.437 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0: Setting FB memory index as 0 for this boot pipe (0) display path. Base address = 0x0
+2026-12-23 13:00:52.439 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] hwSetPanelPowerConfig (value=1)
+2026-12-23 13:00:52.439 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Using the default EDP panel timings
+2026-12-23 13:00:52.439 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Registering for addFrameBufferNotificationWithOptions :: GroupID = 16 Event = 801 fb is 0
+2026-12-23 13:00:52.439 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Registering for addFrameBufferNotificationWithOptions :: GroupID = 16 Event = 801 fb is 1
+2026-12-23 13:00:52.439 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Registering for addFrameBufferNotificationWithOptions :: GroupID = 16 Event = 801 fb is 2
+2026-12-23 13:00:52.462 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get GPU caps
+2026-12-23 13:00:52.492 Df kernel[0:75] PMRD: IODisplayWrangler tag flags 100
+2026-12-23 13:00:52.492 Df kernel[0:75] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-12-23 13:00:52.492 Df kernel[0:75] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-12-23 13:00:52.530 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Getting display status
+2026-12-23 13:00:52.530 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Display status is = 1
+2026-12-23 13:00:52.530 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB1 Getting display status
+2026-12-23 13:00:52.534 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] HPD is low
+2026-12-23 13:00:52.534 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB1 Display status is = 0
+2026-12-23 13:00:52.534 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB2 Getting display status
+2026-12-23 13:00:52.536 Df kernel[0:52a] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get GPU caps
+2026-12-23 13:00:52.536 Df kernel[0:52a] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get GPU caps
+2026-12-23 13:00:52.536 Df kernel[0:52a] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get port caps
+2026-12-23 13:00:52.536 Df kernel[0:52a] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Enable controller
+2026-12-23 13:00:52.538 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] HPD is low
+2026-12-23 13:00:52.538 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB2 Display status is = 0
+2026-12-23 13:00:52.647 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Ring Size: 32 KB
+2026-12-23 13:00:52.655 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Ring Size: 32 KB
+2026-12-23 13:00:52.655 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Graphics Scheduler Preemption Enabled!
+2026-12-23 13:00:52.663 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Graphics Scheduler Preemption Enabled!
+2026-12-23 13:00:52.663 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Setting preemptionDelayIntervalUS to 400 microseconds
+2026-12-23 13:00:52.672 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Setting preemptionDelayIntervalUS to 400 microseconds
+2026-12-23 13:00:52.672 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Setting preemptionTimerIntervalUS to 2000 microseconds
+2026-12-23 13:00:52.681 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Setting preemptionTimerIntervalUS to 2000 microseconds
+2026-12-23 13:00:52.681 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Will NOT fallback to host-side scheduling if graphics firmware fails to load
+2026-12-23 13:00:52.690 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Will NOT fallback to host-side scheduling if graphics firmware fails to load
+2026-12-23 13:00:52.690 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Tail Coalescing Enabled.
+2026-12-23 13:00:52.698 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Tail Coalescing Enabled.
+2026-12-23 13:00:52.698 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Page Fault Handling Enabled.
+2026-12-23 13:00:52.707 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Page Fault Handling Enabled.
+2026-12-23 13:00:52.707 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Single Channel Index Disabled
+2026-12-23 13:00:52.715 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Single Channel Index Disabled
+2026-12-23 13:00:52.715 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Channel Wait For Complete Disabled
+2026-12-23 13:00:52.724 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Channel Wait For Complete Disabled
+2026-12-23 13:00:52.724 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler: Process CSB using HWS.
+2026-12-23 13:00:52.732 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler: Process CSB using HWS.
+2026-12-23 13:00:52.732 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler: PM notify enabled
+2026-12-23 13:00:52.759 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler: PM notify enabled
+2026-12-23 13:00:52.759 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Forced to use Host Preemptive Scheduler
+2026-12-23 13:00:52.767 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Forced to use Host Preemptive Scheduler
+2026-12-23 13:00:52.777 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Graphics Address: PPGTT, Separate Address Space
+2026-12-23 13:00:52.797 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:00:52.807 Df kernel[0:548] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict IGPU
+2026-12-23 13:00:52.807 Df kernel[0:548] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU IGPU.
+2026-12-23 13:00:52.812 Df kernel[0:548] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 13:00:52.812 Df kernel[0:548] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 13:00:52.812 Df kernel[0:548] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][start                   ] GPU = IGPU Initialized, Control ID 16
+2026-12-23 13:00:54.436 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Graphics Address: PPGTT, Separate Address Space
+2026-12-23 13:00:54.436 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] MultiForceWake Enabled: Using 3D Driver
+2026-12-23 13:00:54.444 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] MultiForceWake Enabled: Using 3D Driver
+2026-12-23 13:00:54.444 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Render Compression Enabled.
+2026-12-23 13:00:54.451 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Render Compression Enabled.
+2026-12-23 13:00:54.451 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Render Compression for IOSurface is Enabled.
+2026-12-23 13:00:54.459 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Render Compression for IOSurface is Enabled.
+2026-12-23 13:00:54.462 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Throttle Cap = 100ms.
+2026-12-23 13:00:54.469 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Scheduler Throttle Cap = 100ms.
+2026-12-23 13:00:54.472 Df kernel[0:4f0] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Media Status: 1 vs 1 [0]
+2026-12-23 13:00:54.472 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Graphics accelerator is using scheduler: Host Preemptive
+2026-12-23 13:00:54.480 Df kernel[0:4f0] (AppleIntelSKLGraphics) [IGPU] Graphics accelerator is using scheduler: Host Preemptive
+2026-12-23 13:00:54.934 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 0 at time 10910353
+2026-12-23 13:00:54.934 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyDisplayModeWillChange notification received for fb 0
+2026-12-23 13:00:54.934 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <1> at <10910362628>
+2026-12-23 13:00:54.934 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10910376973> taking <14345> ns
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][ERROR  ] [AGDC] AGDC not registered. Unmanaged display
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Getting display status
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Display status is = 1
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] FB0, options=0x00000001, captured: 0 at 10910880
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] (fb=0, newOnline=<private>, edid=<private>, newPortType=<private>)
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] portType = 3
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] FB0, bus=0, blockNumber=1
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] skipCachedEDID = 0
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] PortType 3, Length: 128
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] SubAddress=0
+2026-12-23 13:00:54.935 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] fb0 : EDID Segment: 0
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] fb0 : DP-EDID set offset failed: 0xe00002f0
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] EDID read was 3577 us
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [EDID] return 0xe00002f0
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] (idx:0) (update:1) [adapter]0:0 / [online]0:1 / [porttype]3:3 / [EDID]Diff?:0
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] fIsHDMI=0, fEnableAudio=0, newOnline=0, fOnline=1, newPortType=3, fMaxPixelClock=450000000
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newOnline: 0, fOnline: 1
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newPortType: 3, fPortType: 3
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] edid == fEDID
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] Legacy Probe Case fb = 0
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newOnline: 0, fOnline: 1
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newPortType: 3, fPortType: 3
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] edid == fEDID
+2026-12-23 13:00:54.938 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] err = 0
+2026-12-23 13:00:54.939 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ]  Disable display called for fb = 0 at 10914889
+2026-12-23 13:00:54.955 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0: / FBMemoryIndex:255 / fFBMemoryUsedCount:0 / fFBMemoryStatus:0x0
+2026-12-23 13:00:54.955 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][ERROR  ] [AGDC] AGDC not registered. Unmanaged display
+2026-12-23 13:00:54.956 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 1 at time 10932080
+2026-12-23 13:00:54.956 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyDisplayModeWillChange notification received for fb 1
+2026-12-23 13:00:54.956 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <1> at <10932091155>
+2026-12-23 13:00:54.956 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10932099611> taking <8456> ns
+2026-12-23 13:00:54.956 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][ERROR  ] [AGDC] AGDC not registered. Unmanaged display
+2026-12-23 13:00:54.956 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB1 Getting display status
+2026-12-23 13:00:54.959 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] HPD is low
+2026-12-23 13:00:54.959 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB1 Display status is = 0
+2026-12-23 13:00:54.959 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] FB1, options=0x00000001, captured: 0 at 10934668
+2026-12-23 13:00:54.959 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] (fb=1, newOnline=<private>, edid=<private>, newPortType=<private>)
+2026-12-23 13:00:54.959 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] portType = 1
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] fIsHDMI=0, fEnableAudio=0, newOnline=0, fOnline=0, newPortType=1, fMaxPixelClock=450000000
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newOnline: 0, fOnline: 0
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newPortType: 1, fPortType: 1
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] edid == fEDID
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] Legacy Probe Case fb = 1
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newOnline: 0, fOnline: 0
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newPortType: 1, fPortType: 1
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] edid == fEDID
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] err = 0
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][ERROR  ] [AGDC] AGDC not registered. Unmanaged display
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute=' pen', value=1)
+2026-12-23 13:00:54.963 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute=' pcp', value=314367400)
+2026-12-23 13:00:54.964 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <2> at <10939804058>
+2026-12-23 13:00:54.964 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10939809498> taking <5440> ns
+2026-12-23 13:00:54.964 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 1 at time 10939815
+2026-12-23 13:00:54.964 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyDisplayModeDidChange notification received for fb 1
+2026-12-23 13:00:54.964 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <40> at <10939829347>
+2026-12-23 13:00:54.964 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10939833751> taking <4404> ns
+2026-12-23 13:00:54.964 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 2 at time 10940081
+2026-12-23 13:00:54.964 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyDisplayModeWillChange notification received for fb 2
+2026-12-23 13:00:54.964 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <1> at <10940090277>
+2026-12-23 13:00:54.964 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10940094038> taking <3761> ns
+2026-12-23 13:00:54.964 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][ERROR  ] [AGDC] AGDC not registered. Unmanaged display
+2026-12-23 13:00:54.964 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB2 Getting display status
+2026-12-23 13:00:54.966 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] HPD is low
+2026-12-23 13:00:54.966 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB2 Display status is = 0
+2026-12-23 13:00:54.966 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] FB2, options=0x00000001, captured: 0 at 10942644
+2026-12-23 13:00:54.966 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] (fb=2, newOnline=<private>, edid=<private>, newPortType=<private>)
+2026-12-23 13:00:54.966 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] portType = 1
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Getonline_info] fIsHDMI=0, fEnableAudio=0, newOnline=0, fOnline=0, newPortType=1, fMaxPixelClock=450000000
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newOnline: 0, fOnline: 0
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newPortType: 1, fPortType: 1
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] edid == fEDID
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] Legacy Probe Case fb = 2
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newOnline: 0, fOnline: 0
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] newPortType: 1, fPortType: 1
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] edid == fEDID
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Connection_probe] err = 0
+2026-12-23 13:00:54.971 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][ERROR  ] [AGDC] AGDC not registered. Unmanaged display
+2026-12-23 13:00:54.972 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <2> at <10947755526>
+2026-12-23 13:00:54.972 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10947761846> taking <6320> ns
+2026-12-23 13:00:54.972 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 2 at time 10947767
+2026-12-23 13:00:54.972 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyDisplayModeDidChange notification received for fb 2
+2026-12-23 13:00:54.972 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <40> at <10947780086>
+2026-12-23 13:00:54.972 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10947784176> taking <4090> ns
+2026-12-23 13:00:54.972 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <2> at <10947812362>
+2026-12-23 13:00:54.972 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Media Status: 1 vs 1 [0]
+2026-12-23 13:00:54.984 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10959738406> taking <11926044> ns
+2026-12-23 13:00:54.984 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 0 at time 10959756
+2026-12-23 13:00:54.984 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyDisplayModeDidChange notification received for fb 0
+2026-12-23 13:00:54.984 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <40> at <10959772571>
+2026-12-23 13:00:54.984 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <10959777515> taking <4944> ns
+2026-12-23 13:00:55.629 Df kernel[0:75] PMRD: AppleIntelFramebuffer tag flags 200
+2026-12-23 13:00:55.629 Df kernel[0:75] PMRD: AppleIntelFramebuffer tag flags 200
+2026-12-23 13:00:55.629 Df kernel[0:75] PMRD: AppleIntelFramebuffer tag flags 200
+2026-12-23 13:00:55.629 Df kernel[0:506] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='pwrs', value=2)
+2026-12-23 13:00:55.629 Df kernel[0:506] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='powr', value=2)
+2026-12-23 13:00:55.629 Df kernel[0:506] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='pwrs', value=2)
+2026-12-23 13:00:55.629 Df kernel[0:506] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='powr', value=2)
+2026-12-23 13:00:55.629 Df kernel[0:506] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='pwrs', value=2)
+2026-12-23 13:00:55.629 Df kernel[0:506] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='powr', value=2)
+2026-12-23 13:00:55.641 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <91> at <11617343046>
+2026-12-23 13:00:55.641 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11617352657> taking <9611> ns
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 0 at time 11617357
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='wsrv', value=0)
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB0 kIOWindowServerActiveAttribute = 0x0
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB0: Transitioning wsaa from 0 to 0 at 11617375
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] WSAA is inactive. Defer boot features
+2026-12-23 13:00:55.641 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <93> at <11617383507>
+2026-12-23 13:00:55.641 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11617387570> taking <4063> ns
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 0 at time 11617391
+2026-12-23 13:00:55.641 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyWSAADidExitDefer notification received for fb 0
+2026-12-23 13:00:55.644 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get GPU caps
+2026-12-23 13:00:55.645 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get link config
+2026-12-23 13:00:55.645 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get port status
+2026-12-23 13:00:55.645 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0, port = 0
+2026-12-23 13:00:55.645 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Getting display status
+2026-12-23 13:00:55.645 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Display status is = 1
+2026-12-23 13:00:55.645 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Port status = 1, port type = 3
+2026-12-23 13:00:55.659 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get link config
+2026-12-23 13:00:55.659 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get port status
+2026-12-23 13:00:55.659 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0, port = 0
+2026-12-23 13:00:55.659 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Getting display status
+2026-12-23 13:00:55.659 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] FB0 Display status is = 1
+2026-12-23 13:00:55.659 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] Port status = 1, port type = 3
+2026-12-23 13:00:55.663 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <91> at <11638936089>
+2026-12-23 13:00:55.663 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11638941390> taking <5301> ns
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 1 at time 11638952
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='wsrv', value=0)
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB1 kIOWindowServerActiveAttribute = 0x0
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB1: Transitioning wsaa from 0 to 0 at 11638966
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] WSAA is inactive. Defer boot features
+2026-12-23 13:00:55.663 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <93> at <11638973998>
+2026-12-23 13:00:55.663 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11638976941> taking <2943> ns
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 1 at time 11638981
+2026-12-23 13:00:55.663 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyWSAADidExitDefer notification received for fb 1
+2026-12-23 13:00:55.664 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get GPU caps
+2026-12-23 13:00:55.665 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get link config
+2026-12-23 13:00:55.666 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get link config
+2026-12-23 13:00:55.670 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <91> at <11646467409>
+2026-12-23 13:00:55.670 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11646475981> taking <8572> ns
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 2 at time 11646484
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='wsrv', value=0)
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB2 kIOWindowServerActiveAttribute = 0x0
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB2: Transitioning wsaa from 0 to 0 at 11646497
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Boot_Transition] WSAA is inactive. Defer boot features
+2026-12-23 13:00:55.670 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <93> at <11646504542>
+2026-12-23 13:00:55.670 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11646507732> taking <3190> ns
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 2 at time 11646514
+2026-12-23 13:00:55.670 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyWSAADidExitDefer notification received for fb 2
+2026-12-23 13:00:55.672 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get GPU caps
+2026-12-23 13:00:55.673 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get link config
+2026-12-23 13:00:55.673 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [AGDC] Get link config
+2026-12-23 13:00:55.708 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 0 at time 11684620
+2026-12-23 13:00:55.708 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyWSAAWillEnterDefer notification received for fb 0
+2026-12-23 13:00:55.708 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <90> at <11684630574>
+2026-12-23 13:00:55.708 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11684635171> taking <4597> ns
+2026-12-23 13:00:55.708 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='wsrv', value=-2147483629)
+2026-12-23 13:00:55.708 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB0 kIOWindowServerActiveAttribute = 0x80000013
+2026-12-23 13:00:55.708 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB0: Transitioning wsaa from 0 to 80000003 at 11684649
+2026-12-23 13:00:55.708 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 0 at time 11684652
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <92> at <11684655788>
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11684657692> taking <1904> ns
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 1 at time 11684683
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyWSAAWillEnterDefer notification received for fb 1
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <90> at <11684687606>
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11684689768> taking <2162> ns
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='wsrv', value=-2147483629)
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB1 kIOWindowServerActiveAttribute = 0x80000013
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB1: Transitioning wsaa from 0 to 80000003 at 11684698
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 1 at time 11684700
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <92> at <11684703412>
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11684705131> taking <1719> ns
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 2 at time 11684714
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] kIOFBNotifyWSAAWillEnterDefer notification received for fb 2
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <90> at <11684719532>
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11684721501> taking <1969> ns
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [Set_attribute] (attribute='wsrv', value=-2147483629)
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB2 kIOWindowServerActiveAttribute = 0x80000013
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] [WSAA] FB2: Transitioning wsaa from 0 to 80000003 at 11684729
+2026-12-23 13:00:55.709 Df kernel[0:289] (AppleIntelSKLGraphicsFramebuffer) [IGFB][LOG  ][DISPLAY   ] frameBufferNotificationCallback notification received on Fb 2 at time 11684731
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) event = <92> at <11684734552>
+2026-12-23 13:00:55.709 F  kernel[0:289] (IOAcceleratorFamily2) IOReturn IOAccelDisplayPipe::display_change_handler(void *, IOFramebuffer *, IOIndex, void *) completed at <11684736192> taking <1640> ns
+2026-12-23 13:00:56.003 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:00:56.714 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:00:56.714 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:00:58.888 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:01:01.645 E  kernel[0:333] (Sandbox) Sandbox: softwareupdated(97) deny(1) nvram-get ForceDisplayRotationInEFI
+2026-12-23 13:01:02.291 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:38:21.472 Df kernel[0:75] PMRD: aggressiveness changed: system 0->10, display 10
+2026-12-23 13:38:21.659 Df kernel[0:75] PMRD: aggressiveness changed: system 10->0, display 10
+2026-12-23 13:38:24.907 Df kernel[0:75] PMRD: IODisplayWrangler tag flags 100
+2026-12-23 13:38:25.034 Df kernel[0:75] PMRD: Added IODisplayWrangler to idle sleep preventers list (Total 1)
+2026-12-23 13:38:25.034 Df kernel[0:75] PMRD: Idle Sleep Preventers: IODisplayWrangler
+2026-12-23 13:38:25.242 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:38:25.243 Df kernel[0:53b] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] gpuDict IGPU
+2026-12-23 13:38:25.243 Df kernel[0:53b] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][createAGPMClass         ] build gpuDict by GPU IGPU.
+2026-12-23 13:38:25.244 Df kernel[0:53b] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 13:38:25.244 Df kernel[0:53b] (IOPlatformPluginFamily) HE2N_Key Does Not Exist, use kSMCPStatesIGPU for Internal GPU
+2026-12-23 13:38:25.244 Df kernel[0:53b] (AppleGraphicsPowerManagement) [AGPM][INFO ][CONTROLLER  ][start                   ] GPU = IGPU Initialized, Control ID 16
+2026-12-23 13:38:25.491 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:38:25.518 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:38:25.518 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:38:25.519 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:38:25.871 Df kernel[0:75] PMRD: .Display_boot tag flags 200
+2026-12-23 13:38:25.871 Df kernel[0:75] PMRD: Added .Display_boot to system sleep preventers list (Total 1)
+2026-12-23 13:38:25.871 Df kernel[0:75] PMRD: System Sleep Preventers: .Display_boot
+2026-12-23 13:38:28.403 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:38:30.203 E  kernel[0:3a6] (Sandbox) Sandbox: softwareupdated(97) deny(1) nvram-get ForceDisplayRotationInEFI
+2026-12-23 13:38:30.737 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:38:30.737 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:38:28.685 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:38:30.896 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:38:34.444 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:39:33.304 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:39:33.305 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:39:34.754 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:39:35.963 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+2026-12-23 13:39:39.175 Df kernel[0:75] PMRD: aggressiveness changed: system 1->0, display 10
+2026-12-23 13:40:18.757 Df kernel[0:75] PMRD: aggressiveness changed: system 0->1, display 10
+=== previous WEG/Lilu logs (last 2h) ===
+Timestamp               Ty Process[PID:TID]
+2026-12-23 04:18:13.897 Df kernelmanagerd[58:3d4] Received kext load notification: as.vit9696.Lilu
+2026-12-23 04:18:13.898 Df kernelmanagerd[58:3d4] SPKernelExtensionPolicy is unavailable, AllowARVOnlySystemPolicyClient cannot notify load of as.vit9696.Lilu
+2026-12-23 04:18:13.899 Df kernelmanagerd[58:3d4] Received kext load notification: as.vit9696.WhateverGreen
+2026-12-23 04:18:13.900 Df kernelmanagerd[58:3d4] SPKernelExtensionPolicy is unavailable, AllowARVOnlySystemPolicyClient cannot notify load of as.vit9696.WhateverGreen
+2026-12-22 20:19:05.673 Df kernelmanagerd[52:4e3] Received kext load notification: as.vit9696.Lilu
+2026-12-22 20:19:05.676 Df kernelmanagerd[52:4e3] Received kext load notification: as.vit9696.WhateverGreen
+2026-12-22 20:19:14.941 Df mDNSResponder[133:3d3] [com.apple.mDNSResponder:Default] [Q35834] mDNSCoreReceiveResponse ignoring <mask.hash: '4vnxsFwVuqSz7iNHVkeWEg=='>
+2026-12-23 12:22:55.438 Df mDNSResponder[133:1bfa] [com.apple.mDNSResponder:Default] [Q10059] mDNSCoreReceiveResponse ignoring <mask.hash: '4vnxsFwVuqSz7iNHVkeWEg=='>
+2026-12-23 12:23:11.425 Df mDNSResponder[133:2351] [com.apple.mDNSResponder:Default] [Q34066] mDNSCoreReceiveResponse ignoring <mask.hash: '+EEZYgbMZGoWEgzRteRH7A=='>
+2026-12-23 12:23:11.427 Df mDNSResponder[133:1bfa] [com.apple.mDNSResponder:Default] [Q12645] mDNSCoreReceiveResponse ignoring <mask.hash: '4vnxsFwVuqSz7iNHVkeWEg=='>
+2026-12-23 12:24:16.105 Df mDNSResponder[133:3056] [com.apple.mDNSResponder:Default] [Q53903] mDNSCoreReceiveResponse ignoring <mask.hash: '4vnxsFwVuqSz7iNHVkeWEg=='>
+2026-12-23 12:25:57.645 Df mDNSResponder[133:3870] [com.apple.mDNSResponder:Default] [Q58316] mDNSCoreReceiveResponse ignoring <mask.hash: '4vnxsFwVuqSz7iNHVkeWEg=='>
+2026-12-23 12:28:34.527 Df mDNSResponder[133:3f08] [com.apple.mDNSResponder:Default] [Q39549] mDNSCoreReceiveResponse ignoring <mask.hash: '4vnxsFwVuqSz7iNHVkeWEg=='>
+2026-12-23 12:38:38.135 Df kernelmanagerd[105:53d] Received kext load notification: as.vit9696.Lilu
+2026-12-23 12:38:38.137 Df kernelmanagerd[105:53d] Received kext load notification: as.vit9696.WhateverGreen
+2026-12-23 12:38:46.279 Df mDNSResponder[206:419] [com.apple.mDNSResponder:Default] [Q58973] mDNSCoreReceiveResponse ignoring <mask.hash: 'we8WegeEMf3pvXPqnetPfA=='>
+2026-12-23 12:42:09.912 Df mDNSResponder[206:54be] [com.apple.mDNSResponder:Default] [Q23635] mDNSCoreReceiveResponse ignoring <mask.hash: 'we8WegeEMf3pvXPqnetPfA=='>
+2026-12-23 12:42:57.102 Df kernelmanagerd[105:534] Received kext load notification: as.vit9696.Lilu
+2026-12-23 12:42:57.103 Df kernelmanagerd[105:534] Received kext load notification: as.vit9696.WhateverGreen
+2026-12-23 12:49:17.472 Df mDNSResponder[209:204c] [com.apple.mDNSResponder:Default] [Q9039] mDNSCoreReceiveResponse ignoring <mask.hash: 'yZ65yWEGcqvnO5HUhqUN0g=='>
+2026-12-23 13:00:52.752 Df kernelmanagerd[105:539] Received kext load notification: as.vit9696.Lilu
+2026-12-23 13:00:52.754 Df kernelmanagerd[105:539] Received kext load notification: as.vit9696.WhateverGreen
+2026-12-23 13:38:25.184 Df kernelmanagerd[105:534] Received kext load notification: as.vit9696.Lilu
+2026-12-23 13:38:25.186 Df kernelmanagerd[105:534] Received kext load notification: as.vit9696.WhateverGreen
+2026-12-23 13:38:31.163 Df mDNSResponder[194:3b0] [com.apple.mDNSResponder:Default] mDNSCoreReceiveCacheCheck: rescuing RR <mask.hash: 'FH9dTtmeWEglV3BZODld3A=='>
+2026-12-23 13:39:40.050 Df mDNSResponder[194:85a] [com.apple.mDNSResponder:Default] mDNSCoreReceiveCacheCheck: rescuing RR <mask.hash: 'FH9dTtmeWEglV3BZODld3A=='>
+2026-12-23 13:39:41.064 Df mDNSResponder[194:9f3] [com.apple.mDNSResponder:Default] [R85->Q3268] Question for <mask.hash: '4wFsLIluels6Cx2M6Zeh3w=='> (HTTPS) assigned DNS service 1
+2026-12-23 13:39:41.064 Df mDNSResponder[194:9f3] [com.apple.mDNSResponder:Default] [R85->Q8154] Question for <mask.hash: '4wFsLIluels6Cx2M6Zeh3w=='> (Addr) assigned DNS service 1
+2026-12-23 13:39:41.064 Df mDNSResponder[194:3fc] [com.apple.mDNSResponder:Default] [R85->Q3268] AnswerQuestionByFollowingCNAME: 0x7fe11c01ea60 <mask.hash: '4wFsLIluels6Cx2M6Zeh3w=='> (HTTPS) following CNAME referral 1 for <mask.hash: '2+4l9CdwBevRsKc0Kf61ZQ=='>
+2026-12-23 13:39:41.064 Df mDNSResponder[194:3fc] [com.apple.mDNSResponder:Default] [R85->Q8154] AnswerQuestionByFollowingCNAME: 0x7fe11d00b000 <mask.hash: '4wFsLIluels6Cx2M6Zeh3w=='> (Addr) following CNAME referral 1 for <mask.hash: '2+4l9CdwBevRsKc0Kf61ZQ=='>
+2026-12-23 13:39:41.066 Df mDNSResponder[194:9f3] [com.apple.mDNSResponder:Default] mDNSCoreReceiveCacheCheck: rescuing RR <mask.hash: 'FH9dTtmeWEglV3BZODld3A=='>
+=== done ===
+2026年12月23日 星期三 13时41分05秒 CST

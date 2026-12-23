@@ -2,7 +2,7 @@
 
 Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、排查记录与维护脚本。
 
-> **重要：仓库中的 `config.plist` 已清空 SMBIOS 敏感信息**（序列号 / MLB / SystemUUID / ROM 均为占位符）。
+> **重要：仓库中的 `config.plist` 与备份配置已清空 SMBIOS 敏感信息**（序列号 / MLB / SystemUUID / ROM 均为占位符，诊断日志中的序列号与硬件 UUID 也已脱敏）。
 > 直接使用前必须自行生成一套新的 SMBIOS（见下方「使用前必做」），不要使用他人的序列号。
 
 ## 硬件
@@ -25,11 +25,11 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 | 内置屏幕 / 核显 | ✅ 已成功 | 需要合成 EDID 注入；1600x900，HD 530，VRAM 1536 MB，Metal 正常 |
 | 亮度调节（系统设置滑块） | ✅ 已成功 | `SSDT-PNLF.aml` + `AppleBacklightDisplay` |
 | 外接 HDMI | ✅ / 待回归 | Plan C 时 HDMI 单独输出正常；内屏成功后的同时双屏输出待确认 |
-| 音频 | ⚠️ 部分可用 | 已固定 AppleALC layout 35（`alcid=35`）；耳机孔外接音箱播放正常，内置扬声器在 macOS 与 Ubuntu 下均无声；重启后音频设备需等待一段时间才出现 |
-| 内置麦克风 | ⏳ 未验证 | Ubuntu 下 ALSA 识别正常；layout 35 的 ConfigData 禁用了 `0x12` 内置麦，macOS 下未实测 |
-| 耳机孔 | ✅ 已确认 | 外接音箱可正常播放（layout 35，当前生效）；有线耳机本身未单独测试 |
-| 侧面亮度按键 | ✅ 已成功 | `BrightnessKeys.kext` 1.0.3 生效，侧面 +/- 键可调物理亮度 |
-| 摄像头 | ❌ 未解决 | macOS 与 Ubuntu 的 `lsusb` 均未枚举到摄像头；DSDT 中 HS08.CAM0 无电源方法，优先查 BIOS 摄像头开关/排线 |
+| 音频 | ✅ 可用（耳机孔） | 已固定 AppleALC layout 35（`alcid=35`）；耳机孔外接音箱播放正常；重启后音频设备需等待一段时间才出现。**机身内置扬声器硬件已被拆除，内置扬声器无声问题关闭，不再处理** |
+| 内置麦克风 | ⛔ 不适用 | 机身内置扬声器/摄像头已被拆除；layout 35 的 ConfigData 禁用了 `0x12` 内置麦，macOS 下未实测 |
+| 耳机孔 | ✅ 已确认 | 外接音箱可正常播放（layout 35，当前生效） |
+| 侧面亮度按键 | ✅ 已实测正常 | `BrightnessKeys.kext` 1.0.3 生效，侧面 +/- 键可调物理亮度（已重启实测确认） |
+| 摄像头 | ⛔ 关闭（硬件已拆除） | 拆机确认摄像头模块已被拆除，不再处理；此前 macOS 与 Ubuntu 均未枚举到设备属预期 |
 | 睡眠唤醒 | ⏳ 未验证 | — |
 
 ### 显示要点
@@ -46,7 +46,7 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
   - `0x21 = 0x02211020` 耳机输出
   - `0x12 = 0x90a60140` 内置麦克风
   - `0x19 = 0x02a11030` 外接麦克风
-- 已测试：layout 3 / 21 / 33 / 35 均无法让内置扬声器发声（macOS 与 Ubuntu 下内置扬声器均无声）；layout 33/35 能枚举输出设备，但内置扬声器仍无声
+- 已测试 layout 3 / 21 / 33 / 35 时内置扬声器均无声（macOS 与 Ubuntu 下）；后来拆机确认**内置扬声器硬件已被拆除**，问题关闭
 - 当前固定 **layout 35**（`alcid=35`，Lenovo Qitian M420）：耳机孔（`0x21`）外接音箱播放正常；已移除诊断参数 `alcverbs=1`，分析见 `docs/audio-layout-analysis.md`
 - 当前 `boot-args`：`keepsyms=1 alcid=35 debug=0x100 agdpmod=pikera igfxonln=1`
 - 当前 `Kernel->Add` 已加入 `BrightnessKeys.kext` 1.0.3（位于 AppleALC 之后）
@@ -58,11 +58,10 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 - DSDT：`\_GPE._E16` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x87)`（减），`_E17` → `Notify(..., 0x86)`（加），即标准 ACPI Video 亮度通知
 - 已添加 Acidanthera `BrightnessKeys.kext` 1.0.3，无需 DSDT 补丁；已实测侧面 +/- 键可正常调节物理亮度
 
-### 摄像头要点
+### 摄像头要点（已关闭：硬件已拆除）
 
-- Ubuntu `lsusb` 与 macOS 均无摄像头设备；`/dev/video*` 不存在
-- DSDT：`\_SB.PCI0.XHC.RHUB.HS08.CAM0` 的 `_STA=0x0F`、`_UPC` 可用，但没有 `_PS0/_PS3`/GPIO 电源方法可调用 → ACPI 层无开关可改
-- 优先在 BIOS（F1）检查 Camera / Integrated Camera 是否 Enabled；若已启用仍无 USB 枚举，需检查面板摄像头排线/硬件
+- 拆机确认本机摄像头模块已被拆除，无需继续排查；此前 macOS 与 Ubuntu 的 `lsusb` 均无摄像头设备属硬件缺失
+- 历史定位记录：DSDT 中 `\_SB.PCI0.XHC.RHUB.HS08.CAM0` 的 `_STA=0x0F`、`_UPC` 可用，但没有 `_PS0/_PS3`/GPIO 电源方法可调用；ACPI 层无开关可改
 
 ## 仓库结构
 
@@ -82,11 +81,17 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 │   ├── 诊断报告.md              # 最初 kernel panic 与配置修复记录
 │   ├── PLAN-D-README.md         # 合成 EDID 方案说明
 │   ├── audio-layout-analysis.md # ALC235 layout 对比分析
-│   └── brightness-camera-findings.md # 亮度键与摄像头 ACPI 定位
+│   ├── brightness-camera-findings.md # 亮度键与摄像头 ACPI 定位
+│   └── README.txt / RECOVERY-README.txt # 早期目录说明
 ├── edid/                        # 合成 eDP EDID（.bin/.hex/.b64）
 ├── scripts/                     # Ubuntu / macOS 诊断脚本
+├── diagnostics/                 # 诊断输出：音频 codec/ALSA、macOS 音频日志、亮度键探测、ACPI 表与反编译、GPU 诊断
+├── backup/                      # EFI 历史全量备份（EFI/ 为早期备份，EFI-20261223-1523/ 为后续备份）
+├── tools/                       # ocvalidate.linux、本地解包的 acpica/iasl
 └── .gitignore
 ```
+
+> 本仓库同时是 RECOVERY 分区 `Hackintosh/` 共享项目目录的同步副本；实际生效配置始终以 EFI 分区上的 `<EFI>/EFI/OC/config.plist` 为准。
 
 ## 使用前必做
 

@@ -49,9 +49,11 @@ Scope (_GPE)
 - 添加 [Acidanthera BrightnessKeys.kext](https://github.com/acidanthera/BrightnessKeys) **1.0.3** 到 `EFI/OC/Kexts/`，在 `Kernel->Add` 中位于 `AppleALC.kext` 之后，`MinKernel=15.0.0`。
 - BrightnessKeys 监听 ACPI 面板设备（`DD1F`）的 `0x86/0x87` 通知并转换为 HID 亮度键事件；本机 DSDT 已是标准通知，无需 `_Qxx`/`_E16` 补丁。
 - 系统设置亮度滑块物理有效（`SSDT-PNLF` + `AppleBacklightDisplay`），因此按键转换后应直接走现有背光通路。
-- 待 macOS 重启后按侧面 +/- 键验证物理亮度变化。
+- **已重启实测正常**：侧面 +/- 键可正常调节物理亮度。
 
 ## 2. 摄像头
+
+> **2026-12-24 更新：拆机确认本机摄像头模块硬件已被拆除（机器内没有摄像头），问题关闭，不再处理。** 以下为关闭前的排查记录。
 
 ### 现状
 
@@ -67,9 +69,6 @@ Scope (_GPE)
   - 说明 ACPI 已声明 HS08 端口可用，且没有软件可控的摄像头电源开关
 - DSDT 内还有 `I2C2.CAM0`（INT3471 IMX135）与 `I2C4.CAM1`（INT3474 OV2740），`_STA` 依赖 EC 字段 `SCSS == 1`；但本机 `lspci` 没有 Intel IPU/IPU3 设备，Ubuntu 也未见对应 `/dev/video` 或 IPU 驱动，无法确认是实际硬件。
 
-### 结论与下一步
+### 结论
 
-- ACPI 侧没有可改的上电开关，写 SSDT 也无法让无响应端口枚举设备。
-- 优先在 **BIOS（开机 F1）** 检查摄像头相关选项（Camera / Integrated Camera / Onboard Camera）是否 Enabled。
-- 若 BIOS 已启用仍在 Ubuntu `lsusb` 无设备，需考虑摄像头排线/模块硬件问题（或确认该机型摄像头是否由 Windows 驱动特殊初始化）。
-- 暂缓写 SSDT；待 BIOS 确认后再决定。
+- **已关闭（2026-12-24）**：拆机确认硬件不存在，无需再查 BIOS/排线或写 SSDT。

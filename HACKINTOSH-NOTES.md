@@ -1,13 +1,14 @@
 # Hackintosh Notes — Lenovo 启天 A7400 AIO
 
-最后更新：2026-12-23 17:10（内屏 Plan D 成功；侧面亮度键已确认正常；已实际应用 Plan J：layout 35 + BrightnessKeys、移除 `alcverbs=1`；内置扬声器在 macOS/Ubuntu 仍无声、耳机孔外接音箱正常；摄像头仍未枚举）
+最后更新：2026-12-24（内屏 Plan D 成功；侧面亮度键重启实测正常；已实际应用 Plan J：layout 35 + BrightnessKeys、移除 `alcverbs=1`；拆机确认内置扬声器与摄像头模块硬件已拆除，相关无声/未枚举问题关闭；耳机孔外接音箱正常。剩余仅 HDMI 同时输出回归与收尾清理）
 
 > **给下次处理的 Agent / 人：开始操作前，必须先完整读取本文件，并读取实际 `<EFI分区>/EFI/OC/config.plist`。**
 > 不要只凭工作目录里的旧 `EFI-fixed`、旧对话或历史报告判断当前配置。
+> **已拆机确认：本机内置扬声器与摄像头硬件不存在，不要把它们当软件/配置问题继续排查。**
 
 用途：如果重启后黑屏，启动 Ubuntu/Linux 维护系统，让 Agent 先读本文件，再继续排查/修改。
 
-## 当前状态（最重要，2026-12-23 17:10）
+## 当前状态（最重要，2026-12-24）
 
 - **显示 / 核显：已成功（Plan D）**
   - 内核日志：`[EDID] Using the override edid`、`return 0`；`newOnline=1, fOnline=1, newPortType=3`；`Connection_probe: newOnline=1, fOnline=1`
@@ -22,7 +23,11 @@
   - 正式配置备份：`<EFI>/EFI/OC/config-planJ-final-audio35-brightnesskeys.plist`；项目快照：`configs/current/config.plist` = `configs/golden/planJ-final-audio35-brightnesskeys.plist`。
   - 注意：EFI 上旧的 `config-planH-audio35-brightnesskeys.plist` 实际内容仍是 layout 33，名称与内容不符，不要拿它回退 layout 35；EFI 上旧的 `config-planI-debugverbs-audio35.plist` 实际不含 `alcverbs=1`，名称同样有误导。以 Plan J 为准。
   - 显示/亮度配置保持已验证状态；不要为音频排查改动显示注入或移除 BrightnessKeys。
-- **音频最新状态：Ubuntu 与 macOS 下内置扬声器均无声；macOS 耳机孔外接音箱可正常播放视频；每次重启后音频设备延迟出现。**日常布局已固定为 layout 35、去掉诊断参数 `alcverbs=1`。这只固定已验证耳机孔可用的布局，不能保证解决设备延迟枚举；若要继续查，先区分“重启后设备尚未枚举”和“设备出现但内置扬声器无声”。详见 `diagnostics/audio-diag/macos-audio-followup-20261223.md`。
+- **侧面物理亮度按键：已重启实测正常**（`BrightnessKeys.kext` 1.0.3 生效，+/- 键可调物理亮度）。
+- **拆机确认：本机内置扬声器和摄像头模块硬件已被拆除**（机器里没有这两个部件）。
+  - 内置扬声器无声、摄像头未枚举均为硬件缺失所致，**相关问题关闭，不再排查/修改配置**。
+  - 耳机孔外接音箱输出正常（layout 35），现有配置保持不变。
+- **音频状态（2026-12-24 更新）**：硬件无内置扬声器；layout 35 下 macOS 耳机孔外接音箱可正常播放；每次重启后音频设备延迟出现仍属可观察现象（影响耳机孔使用时可单独记录时长）。日常布局保持 layout 35、无 `alcverbs=1`。历史诊断记录见 `diagnostics/audio-diag/macos-audio-followup-20261223.md`。
 - **显示回退主线**
   - Plan D 配置：`<EFI>/EFI/OC/config-planD-edid.plist`（`alcid=3`、带 `-v`、Target 67）也已实测内屏成功
   - 副本：`Hackintosh/configs/golden/planD-edid.plist`
@@ -77,18 +82,18 @@
     - 按侧面亮度键时 `Video Bus`（`LNXVIDEO` / `\_SB.PCI0.GFX0`）产生标准输入事件：`KEY_BRIGHTNESSDOWN=224`（60 次）、`KEY_BRIGHTNESSUP=225`（88 次）
     - 同时 `gpe16`、`gpe17` 计数变化；DSDT `Scope(_GPE)` 中：`_E16` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x87)`（亮度减），`_E17` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x86)`（亮度加）
     - 结论：固件/EC 热键链路完全正常，走标准 ACPI Video 亮度通知；macOS 缺的是把 `0x86/0x87` 通知转换成亮度键事件
-  - **修复（待重启验证）**：已添加 `BrightnessKeys.kext` 1.0.3（Acidanthera，Lilu 插件，监听 ACPI 面板通知 0x86/0x87 并分发亮度键事件）；无需 DSDT 补丁（DSDT 已是标准 `DD1F` 通知，符合其自动探测）
-- **摄像头**
+  - **修复（已重启验证正常）**：已添加 `BrightnessKeys.kext` 1.0.3（Acidanthera，Lilu 插件，监听 ACPI 面板通知 0x86/0x87 并分发亮度键事件）；无需 DSDT 补丁（DSDT 已是标准 `DD1F` 通知，符合其自动探测）；重启后侧面 +/- 键实测可调物理亮度。
+- **摄像头（2026-12-24 关闭：硬件已拆除）**
   - macOS 完全没有摄像头；ACPI 中位于 `XHC@140000 / RHUB / HS08 / CAM0@8`，HS08 下无 `IOUSBHostDevice`
   - **Ubuntu 下 `lsusb` 也无摄像头、无 `/dev/video*`**（2026-12-23 15:20 检查）→ 不是 macOS 驱动缺失
   - **2026-12-23 15:44 DSDT 分析**（`diagnostics/brightcam-diag/acpi-dsl/DSDT.dsl`）：
     - `\_SB.PCI0.XHC.RHUB.HS08.CAM0`：`_ADR=0x08`，`Name(_STA,0x0F)`，`_UPC` 全 FF（可连接），**没有 `_PS0/_PS3` 或 GPIO/电源方法可调用**；因此不是 ACPI 没上电，而是 HS08 端口上根本没有 USB 设备响应
     - DSDT 里另有 `I2C2.CAM0`（INT3471 IMX135）和 `I2C4.CAM1`（INT3474 OV2740）设备，其 `_STA` 依赖 EC 字段 `SCSS==1`；但本机 `lspci` 没有 Intel IPU（IPU3）PCI 设备，Ubuntu 也无 IPU3 驱动/`/dev/video`，且 I2C 总线上只有 2-0036/0037/0050 等设备，不能确认摄像头为 I2C 类型
-    - 结论：软件/ACPI 层几乎没有可改的开关；优先检查 **BIOS 摄像头开关 / 硬件排线 / 面板摄像头模块**
-  - 下一步：BIOS（F1）检查 Camera / Integrated Camera 是否 Enabled；若已启用但 Ubuntu/Windows 仍无 USB 设备，属硬件/排线故障可能大
+    - 结论：软件/ACPI 层没有可改的开关；**2026-12-24 拆机确认摄像头模块硬件已被拆除，问题关闭**，不再查 BIOS/排线
 - **其他待回归**
   - HDMI 与内屏同时输出：Plan D 的日志里只看到内屏在线（`FB1` HPD low / AUX timeout / `Port Enable for fb1 with state=0`）；需确认 HDMI 线插上时是否输出
-  - 摄像头/亮度键/音频修复后，最后再清理 `debug=0x100`、`keepsyms=1`、`Debug->Target`、`ApplePanic` 等调试项
+  - 音频设备重启后延迟枚举：如需继续，单独记录时长与是否自行恢复
+  - 以上确认后，最后再清理 `debug=0x100`、`keepsyms=1`、`Debug->Target`、`ApplePanic` 等调试项
 
 ## 分区与文件位置（2026-12-23 15:25 更新）
 
@@ -169,4 +174,4 @@ sync
 - 不要在 Linux 维护时删除 `EFI/OC/Kexts`、`EFI/OC/Drivers`、`EFI/OC/ACPI`、`EFI/BOOT` 下文件。
 - RECOVERY 分区是 FAT32：不要用符号链接；脚本用 `bash 路径` 运行。
 - 改配置前保留新的 `config-planX-*.plist` 备份；出现黑屏先按「显示回退主线」回退 Plan D 再用 HDMI 或 Ubuntu 排查。
-- 音频测试只用内置扬声器/内置麦克风；用户目前没有有线耳机，耳机孔输出待以后有设备再验证。
+- 音频测试只用耳机孔外接音箱（本机已无内置扬声器硬件）；用户目前没有有线耳机，耳机本体待以后有设备再验证。

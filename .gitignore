@@ -1,14 +1,12 @@
 # Local upstream distributions and downloads (not part of project sources)
 downloads/
 oc-1.0.8/
-ocvalidate.linux
 
 # Local working/raw EFI copies containing real SMBIOS data
 EFI-fixed/
 EFI-original/
 
-# Diagnostics output and logs
-diagnostics/
+# Local logs / temporary files
 *.log
 *.tmp
 

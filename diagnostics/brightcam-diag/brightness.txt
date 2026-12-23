@@ -1,0 +1,57 @@
+===== /sys/class/backlight =====
+-- /sys/class/backlight/intel_backlight
+type: raw
+max_brightness: 7500
+brightness: 7500
+actual_brightness: 7500
+scale: unknown
+===== /sys/class/leds =====
+total 0
+drwxr-xr-x  2 root root 0 Dec 23 15:26 .
+drwxr-xr-x 84 root root 0 Dec 23 15:24 ..
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 enp2s0-0::lan -> ../../devices/pci0000:00/0000:00:1c.5/0000:02:00.0/net/enp2s0/enp2s0-0::lan
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 enp2s0-1::lan -> ../../devices/pci0000:00/0000:00:1c.5/0000:02:00.0/net/enp2s0/enp2s0-1::lan
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 enp2s0-2::lan -> ../../devices/pci0000:00/0000:00:1c.5/0000:02:00.0/net/enp2s0/enp2s0-2::lan
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 hda::micmute -> ../../devices/pci0000:00/0000:00:1f.3/hdaudioC0D0/leds/hda::micmute
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input16::capslock -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input16/input16::capslock
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input16::compose -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input16/input16::compose
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input16::kana -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input16/input16::kana
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input16::numlock -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input16/input16::numlock
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input16::scrolllock -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input16/input16::scrolllock
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input6::capslock -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/0003:2717:5031.0002/input/input6/input6::capslock
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input6::compose -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/0003:2717:5031.0002/input/input6/input6::compose
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input6::kana -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/0003:2717:5031.0002/input/input6/input6::kana
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input6::numlock -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/0003:2717:5031.0002/input/input6/input6::numlock
+lrwxrwxrwx  1 root root 0 Dec 23 15:10 input6::scrolllock -> ../../devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/0003:2717:5031.0002/input/input6/input6::scrolllock
+===== cmdline =====
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-48-generic root=UUID=54070ef5-a555-44e8-8500-0860bc8ba14f ro quiet splash crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+===== dmesg backlight/pwm =====
+[    0.241571] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug SHPCHotplug PME AER PCIeCapability LTR DPC]
+[    0.314297] pci 0000:00:1c.0: Intel SPT PCH root port ACS workaround enabled
+[    0.314314] pci 0000:00:1c.5: Intel SPT PCH root port ACS workaround enabled
+[    0.314331] pci 0000:00:1c.6: Intel SPT PCH root port ACS workaround enabled
+[    0.314350] pci 0000:00:1d.0: Intel SPT PCH root port ACS workaround enabled
+[    0.339512] pcieport 0000:00:1c.0: Intel SPT PCH root port ACS workaround enabled
+[    0.340004] pcieport 0000:00:1c.5: Intel SPT PCH root port ACS workaround enabled
+[    0.340371] pcieport 0000:00:1c.6: Intel SPT PCH root port ACS workaround enabled
+[    0.340658] pcieport 0000:00:1d.0: Intel SPT PCH root port ACS workaround enabled
+[    6.425892] i915 0000:00:02.0: [drm] Found skylake (device ID 1912) integrated display version 9.00 stepping G0
+[    6.452670] i915 0000:00:02.0: vgaarb: deactivate vga console
+[    6.458523] i915 0000:00:02.0: vgaarb: VGA decodes changed: olddecodes=io+mem,decodes=io+mem:owns=io+mem
+[    6.503676] i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/skl_dmc_ver1_27.bin (v1.27)
+[    6.876279] i915 0000:00:02.0: [drm] Registered 2 planes with drm panic
+[    6.880799] [drm] Initialized i915 1.6.0 for 0000:00:02.0 on minor 1
+[    6.942344] ACPI: video: Video Device [GFX0] (multi-head: yes  rom: no  post: no)
+[    6.966506] input: Video Bus as /devices/pci0000:00/acpi.video_bus.0/input/input18
+[    7.096751] fbcon: i915drmfb (fb0) is primary device
+[    7.096760] i915 0000:00:02.0: [drm] fb0: i915drmfb frame buffer device
+[    8.164099] snd_hda_intel 0000:00:1f.3: bound 0000:00:02.0 (ops intel_audio_component_bind_ops [i915])
+[    8.366004] input: HDA Intel PCH Mic as /devices/pci0000:00/0000:00:1f.3/sound/card0/input20
+[    8.366647] input: HDA Intel PCH Front Headphone as /devices/pci0000:00/0000:00:1f.3/sound/card0/input21
+[    8.366901] input: HDA Intel PCH HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:1f.3/sound/card0/input22
+[    8.367259] input: HDA Intel PCH HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:1f.3/sound/card0/input23
+[    8.367640] input: HDA Intel PCH HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:1f.3/sound/card0/input24
+===== xrandr =====
+Screen 0: minimum 16 x 16, current 1600 x 900, maximum 32767 x 32767
+eDP-1 connected primary 1600x900+0+0 (0x41) normal (normal left inverted right x axis y axis) 0mm x 0mm
+	Brightness: 0.0

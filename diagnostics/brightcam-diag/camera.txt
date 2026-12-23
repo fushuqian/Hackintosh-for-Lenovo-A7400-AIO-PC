@@ -1,0 +1,351 @@
+===== lsusb =====
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 2717:5031 Xiaomi Inc. MI Gaming Mouse Lite
+Bus 001 Device 003: ID 046d:c52b Logitech, Inc. Unifying Receiver
+Bus 001 Device 004: ID 0a5c:4500 Broadcom Corp. BCM2046B1 USB 2.0 Hub (part of BCM2046 Bluetooth)
+Bus 001 Device 007: ID 05ac:828d Apple, Inc. Bluetooth Host Controller
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 002 Device 002: ID 0b05:1932 ASUSTek Computer, Inc. ROG STRIX Arion
+===== lsusb -t =====
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/10p, 480M
+    |__ Port 004: Dev 002, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 002, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 002, If 2, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 006: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 006: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 006: Dev 003, If 2, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 007: Dev 004, If 0, Class=Hub, Driver=hub/3p, 12M
+        |__ Port 003: Dev 007, If 0, Class=Vendor Specific Class, Driver=btusb, 12M
+        |__ Port 003: Dev 007, If 1, Class=Wireless, Driver=btusb, 12M
+        |__ Port 003: Dev 007, If 2, Class=Vendor Specific Class, Driver=btusb, 12M
+        |__ Port 003: Dev 007, If 3, Class=Application Specific Interface, Driver=[none], 12M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 5000M
+    |__ Port 002: Dev 002, If 0, Class=Mass Storage, Driver=usb-storage, 5000M
+===== /sys/bus/usb/devices =====
+-- /sys/bus/usb/devices/1-0:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-0:1.0/bInterfaceClass
+09
+   driver=/sys/bus/usb/drivers/hub
+-- /sys/bus/usb/devices/1-4
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/product
+MI Gaming Mouse Lite
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/manufacturer
+Gtech
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/idVendor
+2717
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/idProduct
+5031
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/bDeviceClass
+00
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/power/control
+on
+   driver=/sys/bus/usb/drivers/usb
+-- /sys/bus/usb/devices/1-4:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.0/bInterfaceClass
+03
+   driver=/sys/bus/usb/drivers/usbhid
+-- /sys/bus/usb/devices/1-4:1.1
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/bInterfaceClass
+03
+   driver=/sys/bus/usb/drivers/usbhid
+-- /sys/bus/usb/devices/1-4:1.2
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.2/bInterfaceClass
+03
+   driver=/sys/bus/usb/drivers/usbhid
+-- /sys/bus/usb/devices/1-6
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/product
+USB Receiver
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/manufacturer
+Logitech
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/idVendor
+046d
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/idProduct
+c52b
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/bDeviceClass
+00
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/power/control
+on
+   driver=/sys/bus/usb/drivers/usb
+-- /sys/bus/usb/devices/1-6:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.0/bInterfaceClass
+03
+   driver=/sys/bus/usb/drivers/usbhid
+-- /sys/bus/usb/devices/1-6:1.1
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.1/bInterfaceClass
+03
+   driver=/sys/bus/usb/drivers/usbhid
+-- /sys/bus/usb/devices/1-6:1.2
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/bInterfaceClass
+03
+   driver=/sys/bus/usb/drivers/usbhid
+-- /sys/bus/usb/devices/1-7
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/product
+BRCM20702 Hub
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/manufacturer
+Apple Inc.
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/idVendor
+0a5c
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/idProduct
+4500
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/bDeviceClass
+09
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/power/control
+auto
+   driver=/sys/bus/usb/drivers/usb
+-- /sys/bus/usb/devices/1-7:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7:1.0/bInterfaceClass
+09
+   driver=/sys/bus/usb/drivers/hub
+-- /sys/bus/usb/devices/1-7.3
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/product
+Bluetooth USB Host Controller
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/manufacturer
+Apple Inc.
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/idVendor
+05ac
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/idProduct
+828d
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/bDeviceClass
+ff
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/power/control
+auto
+   driver=/sys/bus/usb/drivers/usb
+-- /sys/bus/usb/devices/1-7.3:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/1-7.3:1.0/bInterfaceClass
+ff
+   driver=/sys/bus/usb/drivers/btusb
+-- /sys/bus/usb/devices/1-7.3:1.1
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/1-7.3:1.1/bInterfaceClass
+e0
+   driver=/sys/bus/usb/drivers/btusb
+-- /sys/bus/usb/devices/1-7.3:1.2
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/1-7.3:1.2/bInterfaceClass
+ff
+   driver=/sys/bus/usb/drivers/btusb
+-- /sys/bus/usb/devices/1-7.3:1.3
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.3/1-7.3:1.3/bInterfaceClass
+fe
+-- /sys/bus/usb/devices/2-0:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-0:1.0/bInterfaceClass
+09
+   driver=/sys/bus/usb/drivers/hub
+-- /sys/bus/usb/devices/2-2
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/product
+ROG STRIX Arion
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/manufacturer
+ASUS
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/idVendor
+0b05
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/idProduct
+1932
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/bDeviceClass
+00
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/power/control
+on
+   driver=/sys/bus/usb/drivers/usb
+-- /sys/bus/usb/devices/2-2:1.0
+   bInterfaceClass=/sys/devices/pci0000:00/0000:00:14.0/usb2/2-2/2-2:1.0/bInterfaceClass
+08
+   driver=/sys/bus/usb/drivers/usb-storage
+-- /sys/bus/usb/devices/usb1
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb1/product
+xHCI Host Controller
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb1/manufacturer
+Linux 7.0.0-48-generic xhci-hcd
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb1/idVendor
+1d6b
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb1/idProduct
+0002
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb1/bDeviceClass
+09
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb1/power/control
+auto
+   driver=/sys/bus/usb/drivers/usb
+-- /sys/bus/usb/devices/usb2
+   product=/sys/devices/pci0000:00/0000:00:14.0/usb2/product
+xHCI Host Controller
+   manufacturer=/sys/devices/pci0000:00/0000:00:14.0/usb2/manufacturer
+Linux 7.0.0-48-generic xhci-hcd
+   idVendor=/sys/devices/pci0000:00/0000:00:14.0/usb2/idVendor
+1d6b
+   idProduct=/sys/devices/pci0000:00/0000:00:14.0/usb2/idProduct
+0003
+   bDeviceClass=/sys/devices/pci0000:00/0000:00:14.0/usb2/bDeviceClass
+09
+   power/control=/sys/devices/pci0000:00/0000:00:14.0/usb2/power/control
+auto
+   driver=/sys/bus/usb/drivers/usb
+===== video4linux =====
+===== v4l2 =====
+===== dmesg usb/camera =====
+[    0.000000]   AMD AuthenticAMD
+[    0.134945] PCI: ECAM [mem 0xf0000000-0xf7ffffff] (base 0xf0000000) for domain 0000 [bus 00-7f]
+[    0.241792] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.263999] SCSI subsystem initialized
+[    0.264006] ACPI: bus type USB registered
+[    0.264006] usbcore: registered new interface driver usbfs
+[    0.264006] usbcore: registered new interface driver hub
+[    0.264006] usbcore: registered new device driver usb
+[    0.335144] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.352729] xhci_hcd 0000:00:14.0: xHCI Host Controller
+[    0.352742] xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 1
+[    0.353895] xhci_hcd 0000:00:14.0: hcc params 0x200077c1 hci version 0x100 quirks 0x0000000001109810
+[    0.354404] xhci_hcd 0000:00:14.0: xHCI Host Controller
+[    0.354410] xhci_hcd 0000:00:14.0: new USB bus registered, assigned bus number 2
+[    0.354414] xhci_hcd 0000:00:14.0: Host supports USB 3.0 SuperSpeed
+[    0.354509] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    0.354513] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.354515] usb usb1: Product: xHCI Host Controller
+[    0.354517] usb usb1: Manufacturer: Linux 7.0.0-48-generic xhci-hcd
+[    0.354519] usb usb1: SerialNumber: 0000:00:14.0
+[    0.354699] hub 1-0:1.0: USB hub found
+[    0.357978] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[    0.357985] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.357987] usb usb2: Product: xHCI Host Controller
+[    0.357990] usb usb2: Manufacturer: Linux 7.0.0-48-generic xhci-hcd
+[    0.357992] usb usb2: SerialNumber: 0000:00:14.0
+[    0.358114] hub 2-0:1.0: USB hub found
+[    0.596462] usb 1-4: new full-speed USB device number 2 using xhci_hcd
+[    0.724614] usb 1-4: New USB device found, idVendor=2717, idProduct=5031, bcdDevice= 0.15
+[    0.724618] usb 1-4: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    0.724620] usb 1-4: Product: MI Gaming Mouse Lite
+[    0.724622] usb 1-4: Manufacturer: Gtech
+[    0.832555] usb 2-2: new SuperSpeed USB device number 2 using xhci_hcd
+[    0.844287] usb 2-2: New USB device found, idVendor=0b05, idProduct=1932, bcdDevice= 1.00
+[    0.844295] usb 2-2: New USB device strings: Mfr=2, Product=3, SerialNumber=1
+[    0.844298] usb 2-2: Product: ROG STRIX Arion
+[    0.844300] usb 2-2: Manufacturer: ASUS
+[    0.844302] usb 2-2: SerialNumber: L9D0AP081947
+[    0.956472] usb 1-6: new full-speed USB device number 3 using xhci_hcd
+[    1.083800] usb 1-6: New USB device found, idVendor=046d, idProduct=c52b, bcdDevice=24.11
+[    1.083808] usb 1-6: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    1.083811] usb 1-6: Product: USB Receiver
+[    1.083813] usb 1-6: Manufacturer: Logitech
+[    1.103304] input: Gtech MI Gaming Mouse Lite Mouse as /devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.0/0003:2717:5031.0001/input/input3
+[    1.103489] input: Gtech MI Gaming Mouse Lite Consumer Control as /devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.0/0003:2717:5031.0001/input/input4
+[    1.103820] input: Logitech USB Receiver as /devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.0/0003:046D:C52B.0004/input/input5
+[    1.154650] hid-generic 0003:2717:5031.0001: input,hidraw0: USB HID v1.11 Mouse [Gtech MI Gaming Mouse Lite] on usb-0000:00:14.0-4/input0
+[    1.154841] input: Gtech MI Gaming Mouse Lite as /devices/pci0000:00/0000:00:14.0/usb1/1-4/1-4:1.1/0003:2717:5031.0002/input/input6
+[    1.200477] usb 1-7: new full-speed USB device number 4 using xhci_hcd
+[    1.205631] hid-generic 0003:046D:C52B.0004: input,hidraw1: USB HID v1.11 Keyboard [Logitech USB Receiver] on usb-0000:00:14.0-6/input0
+[    1.208655] input: Logitech USB Receiver Mouse as /devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.1/0003:046D:C52B.0005/input/input7
+[    1.256695] hid-generic 0003:2717:5031.0002: input,hidraw2: USB HID v1.11 Keyboard [Gtech MI Gaming Mouse Lite] on usb-0000:00:14.0-4/input1
+[    1.256904] input: Logitech USB Receiver Consumer Control as /devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.1/0003:046D:C52B.0005/input/input8
+[    1.256968] hid-generic 0003:2717:5031.0003: hiddev0,hidraw3: USB HID v1.11 Device [Gtech MI Gaming Mouse Lite] on usb-0000:00:14.0-4/input2
+[    1.307584] input: Logitech USB Receiver System Control as /devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.1/0003:046D:C52B.0005/input/input9
+[    1.307726] hid-generic 0003:046D:C52B.0005: input,hiddev1,hidraw4: USB HID v1.11 Mouse [Logitech USB Receiver] on usb-0000:00:14.0-6/input1
+[    1.310153] hid-generic 0003:046D:C52B.0006: hiddev2,hidraw5: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-6/input2
+[    1.310196] usbcore: registered new interface driver usbhid
+[    1.310199] usbhid: USB HID core driver
+[    1.324461] usb 1-7: New USB device found, idVendor=0a5c, idProduct=4500, bcdDevice= 1.00
+[    1.324468] usb 1-7: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    1.324473] usb 1-7: Product: BRCM20702 Hub
+[    1.324475] usb 1-7: Manufacturer: Apple Inc.
+[    1.325688] hub 1-7:1.0: USB hub found
+[    1.510293] logitech-djreceiver 0003:046D:C52B.0006: hiddev1,hidraw1: USB HID v1.11 Device [Logitech USB Receiver] on usb-0000:00:14.0-6/input2
+[    1.595478] usb 1-7.1: new full-speed USB device number 5 using xhci_hcd
+[    1.606996] scsi host0: ahci
+[    1.617035] scsi host1: ahci
+[    1.618836] input: Logitech Wireless Device PID:4089 Keyboard as /devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input11
+[    1.618938] hid-generic 0003:046D:4089.0007: input,hidraw4: USB HID v1.11 Keyboard [Logitech Wireless Device PID:4089] on usb-0000:00:14.0-6/input2:1
+[    1.620544] scsi host2: ahci
+[    1.621045] scsi host3: ahci
+[    1.669904] usb 1-7.1: New USB device found, idVendor=05ac, idProduct=820a, bcdDevice= 1.00
+[    1.669912] usb 1-7.1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[    1.671675] input: HID 05ac:820a as /devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.1/1-7.1:1.0/0003:05AC:820A.0008/input/input15
+[    1.693982] usb 2-2: UAS is ignored for this device, using usb-storage instead
+[    1.693989] usb-storage 2-2:1.0: USB Mass Storage device detected
+[    1.704848] usb-storage 2-2:1.0: Quirks match for vid 0b05 pid 1932: 800000
+[    1.704904] scsi host4: usb-storage 2-2:1.0
+[    1.706116] usbcore: registered new interface driver usb-storage
+[    1.722846] hid-generic 0003:05AC:820A.0008: input,hidraw5: USB HID v1.11 Keyboard [HID 05ac:820a] on usb-0000:00:14.0-7.1/input0
+[    1.749015] input: Logitech K580 as /devices/pci0000:00/0000:00:14.0/usb1/1-6/1-6:1.2/0003:046D:C52B.0006/0003:046D:4089.0007/input/input16
+[    1.749102] logitech-hidpp-device 0003:046D:4089.0007: input,hidraw4: USB HID v1.11 Keyboard [Logitech K580] on usb-0000:00:14.0-6/input2:1
+[    1.785509] usb 1-7.2: new full-speed USB device number 6 using xhci_hcd
+[    1.861115] usb 1-7.2: New USB device found, idVendor=05ac, idProduct=820b, bcdDevice= 1.00
+[    1.861132] usb 1-7.2: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[    1.863992] input: HID 05ac:820b as /devices/pci0000:00/0000:00:14.0/usb1/1-7/1-7.2/1-7.2:1.0/0003:05AC:820B.0009/input/input17
+[    1.864404] hid-generic 0003:05AC:820B.0009: input,hidraw6: USB HID v1.11 Mouse [HID 05ac:820b] on usb-0000:00:14.0-7.2/input0
+[    1.927542] usb 1-7.3: new full-speed USB device number 7 using xhci_hcd
+[    1.958650] usbcore: registered new interface driver uas
+[    2.002804] usb 1-7.3: New USB device found, idVendor=05ac, idProduct=828d, bcdDevice= 1.50
+[    2.002846] usb 1-7.3: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    2.002858] usb 1-7.3: Product: Bluetooth USB Host Controller
+[    2.002868] usb 1-7.3: Manufacturer: Apple Inc.
+[    2.834023] scsi 4:0:0:0: Direct-Access     ROG      ESD-S1CL         0    PQ: 0 ANSI: 6
+[    2.834844] sd 4:0:0:0: Attached scsi generic sg0 type 0
+[    2.858655] sd 4:0:0:0: [sda] Attached SCSI disk
+[    5.375053] usbcore: registered new device driver apple-mfi-fastcharge
+[    6.428874] bcma-pci-bridge 0000:03:00.0: bus0: Core 4 found: USB 2.0 Device (manuf 0x4BF, id 0x81A, rev 0x11, class 0x0)
+[    6.875615] usbcore: registered new interface driver btusb
+[    6.942344] ACPI: video: Video Device [GFX0] (multi-head: yes  rom: no  post: no)
+[    6.966506] input: Video Bus as /devices/pci0000:00/acpi.video_bus.0/input/input18
+[    6.978858] usb 1-7.1: USB disconnect, device number 5
+[    7.408631] usb 1-7.2: USB disconnect, device number 6
+===== dmidecode =====
+Only one string can be specified
+===== lspci =====
+00:00.0 Host bridge [0600]: Intel Corporation Xeon E3-1200 v5/E3-1500 v5/6th Gen Core Processor Host Bridge/DRAM Registers [8086:190f] (rev 07)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: skl_uncore
+	Kernel modules: ie31200_edac
+00:02.0 VGA compatible controller [0300]: Intel Corporation Skylake-S GT2 [HD Graphics 530] [8086:1912] (rev 06)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: i915
+	Kernel modules: i915
+00:14.0 USB controller [0c03]: Intel Corporation 100 Series/C230 Series Chipset Family USB 3.0 xHCI Controller [8086:a12f] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: xhci_hcd
+	Kernel modules: xhci_pci
+00:16.0 Communication controller [0780]: Intel Corporation 100 Series/C230 Series Chipset Family MEI Controller #1 [8086:a13a] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: mei_me
+	Kernel modules: mei_me
+00:17.0 SATA controller [0106]: Intel Corporation Q170/Q150/B150/H170/H110/Z170/CM236 Chipset SATA Controller [AHCI Mode] [8086:a102] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: ahci
+	Kernel modules: ahci
+00:1c.0 PCI bridge [0604]: Intel Corporation 100 Series/C230 Series Chipset Family PCI Express Root Port #5 [8086:a114] (rev f1)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+00:1c.5 PCI bridge [0604]: Intel Corporation 100 Series/C230 Series Chipset Family PCI Express Root Port #6 [8086:a115] (rev f1)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+00:1c.6 PCI bridge [0604]: Intel Corporation 100 Series/C230 Series Chipset Family PCI Express Root Port #7 [8086:a116] (rev f1)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+00:1d.0 PCI bridge [0604]: Intel Corporation 100 Series/C230 Series Chipset Family PCI Express Root Port #9 [8086:a118] (rev f1)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: pcieport
+	Kernel modules: shpchp
+00:1f.0 ISA bridge [0601]: Intel Corporation H110 Chipset LPC/eSPI Controller [8086:a143] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+00:1f.2 Memory controller [0580]: Intel Corporation 100 Series/C230 Series Chipset Family Power Management Controller [8086:a121] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+00:1f.3 Audio device [0403]: Intel Corporation 100 Series/C230 Series Chipset Family HD Audio Controller [8086:a170] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: snd_hda_intel
+	Kernel modules: snd_soc_avs, snd_hda_intel
+00:1f.4 SMBus [0c05]: Intel Corporation 100 Series/C230 Series Chipset Family SMBus [8086:a123] (rev 31)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: i801_smbus
+	Kernel modules: i2c_i801
+01:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTS5229 PCI Express Card Reader [10ec:5229] (rev 01)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: rtsx_pci
+	Kernel modules: rtsx_pci
+02:00.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller [10ec:8168] (rev 0c)
+	Subsystem: Lenovo Device [17aa:3118]
+	Kernel driver in use: r8169
+	Kernel modules: r8169
+03:00.0 Network controller [0280]: Broadcom Inc. and subsidiaries BCM4360 802.11ac Dual Band Wireless Network Adapter [14e4:43a0] (rev 03)
+	Subsystem: Apple Inc. Device [106b:0117]
+	Kernel driver in use: bcma-pci-bridge
+	Kernel modules: bcma
+04:00.0 Non-Volatile memory controller [0108]: Realtek Semiconductor Co., Ltd. RTS5765DL NVMe SSD Controller (DRAM-less) [10ec:5765] (rev 01)
+	Subsystem: Realtek Semiconductor Co., Ltd. RTS5765DL NVMe SSD Controller (DRAM-less) [10ec:5765]
+	Kernel driver in use: nvme
+	Kernel modules: nvme
