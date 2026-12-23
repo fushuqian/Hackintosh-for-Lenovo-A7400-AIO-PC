@@ -1,0 +1,155 @@
+# Hackintosh for Lenovo 启天 A7400 AIO
+
+Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、排查记录与维护脚本。
+
+> **重要：仓库中的 `config.plist` 已清空 SMBIOS 敏感信息**（序列号 / MLB / SystemUUID / ROM 均为占位符）。
+> 直接使用前必须自行生成一套新的 SMBIOS（见下方「使用前必做」），不要使用他人的序列号。
+
+## 硬件
+
+| 项目 | 规格 |
+|---|---|
+| 机型 | Lenovo 启天 A7400 一体机（主板 15133-1，H110，BIOS `M18KT19A`） |
+| CPU | Intel Core i3-6100（Skylake） |
+| 核显 | Intel HD Graphics 530（`8086:1912`） |
+| 声卡 | Realtek ALC235（`10ec:0235`，子系统 `17aa:3118`，HDA `8086:a170`） |
+| 无线 | Broadcom BCM4360 |
+| 内存 / 硬盘 | 10 GB / 256 GB NVMe |
+| 系统 | macOS Monterey 12.7.6（SMBIOS `iMac17,1`） |
+| 引导 | OpenCore 1.0.8 + Lilu 1.7.2 + WhateverGreen 1.7.1 + AppleALC 1.9.8 + VirtualSMC 1.3.8 + NVMeFix 1.1.3 + RealtekRTL8111 3.0.0 |
+
+## 当前状态
+
+| 功能 | 状态 | 说明 |
+|---|---|---|
+| 内置屏幕 / 核显 | ✅ 已成功 | 需要合成 EDID 注入；1600x900，HD 530，VRAM 1536 MB，Metal 正常 |
+| 亮度调节（系统设置滑块） | ✅ 已成功 | `SSDT-PNLF.aml` + `AppleBacklightDisplay` |
+| 外接 HDMI | ✅ / 待回归 | Plan C 时 HDMI 单独输出正常；内屏成功后的同时双屏输出待确认 |
+| 音频 | 🔄 待验证 | 已按 Ubuntu codec 分析切到 AppleALC layout 33（`alcid=33`），待 macOS 重启验证 |
+| 内置麦克风 | 🔄 待验证 | Ubuntu 下 ALSA 识别正常；macOS 待随 layout 33 验证 |
+| 耳机孔 | ⏳ 未测 | 目前没有有线耳机，未实测输出 |
+| 侧面亮度按键 | ❌ 未解决 | 系统设置滑块有效，侧面按钮无反应；需查 ACPI/EC/WMI 事件 |
+| 摄像头 | ❌ 未解决 | macOS 与 Ubuntu 的 `lsusb` 均未枚举到摄像头，怀疑 ACPI/供电/BIOS 未启用 |
+| 睡眠唤醒 | ⏳ 未验证 | — |
+
+### 显示要点
+
+- `AAPL,ig-platform-id = 0x19160000`（`AAAWGQ==`），无 connector 补丁，不注入 `device-id`，SMBIOS `iMac17,1`
+- `boot-args` 含 `agdpmod=pikera igfxonln=1`
+- 本机内屏 `eDP` 不提供 EDID（`/sys/class/drm/card1-eDP-1/edid` 为 0 字节），因此通过 `DeviceProperties` 的 `AAPL00,override-no-connect` 注入 128 字节合成 EDID（`edid/edp-edid.bin`）
+- 失败历史：Plan A/B 黑屏；Plan C 仅 HDMI；Plan D 注入合成 EDID 后内屏成功。详见 `HACKINTOSH-NOTES.md` 与 `docs/`。
+
+### 音频要点
+
+- 本机 codec：`0x10ec0235`（Linux 显示 ALC233/ALC235），Ubuntu 实测引脚：
+  - `0x14 = 0x90170110` 内置扬声器（DAC `0x02` → mixer `0x0c` → `0x14`）
+  - `0x21 = 0x02211020` 耳机输出
+  - `0x12 = 0x90a60140` 内置麦克风
+  - `0x19 = 0x02a11030` 外接麦克风
+- 已测试失败：layout 3（设备可见无声）、layout 21（识别 Internal Speakers 无声，因其禁用 `0x14`）、layout 35（系统无音频设备）
+- 当前选择 **layout 33**（Lenovo A340-22IWL AIO）：不覆盖 `0x14`（保留硬件默认扬声器配置），`0x21` 与本机完全一致；分析见 `docs/audio-layout-analysis.md`
+- 当前 `boot-args`：`keepsyms=1 alcid=33 debug=0x100 agdpmod=pikera igfxonln=1`
+
+## 仓库结构
+
+```text
+.
+├── README.md
+├── HACKINTOSH-NOTES.md          # 完整排查记录、当前状态、回退命令（维护前必读）
+├── EFI/                         # 可直接使用的 OpenCore EFI（config 已脱敏）
+│   ├── BOOT/BOOTx64.efi
+│   └── OC/{ACPI,Drivers,Kexts,Resources,Tools,OpenCore.efi,config.plist}
+├── configs/
+│   ├── README.md
+│   ├── golden/                  # 关键历史配置（Plan C/D/F、VESA 保底，均已脱敏）
+│   └── history/                 # 测试配置备份（Plan A/B、layout 11/21/33/35/36 等，均已脱敏）
+├── docs/
+│   ├── 诊断报告.md              # 最初 kernel panic 与配置修复记录
+│   ├── PLAN-D-README.md         # 合成 EDID 方案说明
+│   └── audio-layout-analysis.md # ALC235 layout 对比分析
+├── edid/                        # 合成 eDP EDID（.bin/.hex/.b64）
+├── scripts/                     # Ubuntu / macOS 诊断脚本
+└── .gitignore
+```
+
+## 使用前必做
+
+1. **生成自己的 SMBIOS**（iMac17,1），替换 `EFI/OC/config.plist`（以及你选用的 `configs/` 下的配置）中：
+   - `PlatformInfo → Generic → SystemSerialNumber`
+   - `PlatformInfo → Generic → MLB`
+   - `PlatformInfo → Generic → SystemUUID`
+   - `PlatformInfo → Generic → ROM`（6 字节，建议用本机网卡 MAC 地址）
+2. 校验配置：
+   ```bash
+   # Linux 可用 OpenCore 官方 ocvalidate（需与 OpenCore 1.0.8 匹配）
+   ./ocvalidate config.plist
+   # macOS 下
+   ./Utilities/ocvalidate/ocvalidate /Volumes/EFI/EFI/OC/config.plist
+   ```
+3. 挂载 EFI 分区，将 `EFI/` 目录内容复制到 EFI 分区根目录的 `EFI/`（注意备份原 EFI）。
+
+## 维护与诊断脚本
+
+脚本统一从 RECOVERY 分区的 `Hackintosh/` 项目目录运行（与仓库同结构），路径自动按脚本所在位置计算。
+
+### Ubuntu 维护系统
+
+```bash
+# 挂载分区
+udisksctl mount -b /dev/nvme0n1p1   # EFI
+udisksctl mount -b /dev/nvme0n1p2   # RECOVERY
+
+ROOT=/run/media/fushuqian/RECOVERY/Hackintosh
+
+# 采集 ALC235 codec / ALSA 状态
+bash "$ROOT/scripts/diag-audio.sh"
+
+# 采集摄像头 / 亮度 / ACPI 表（需要 root 读取 DSDT）
+sudo bash "$ROOT/scripts/diag-brightcam.sh"
+
+# 监听侧面按键事件（需 root，运行后按提示按侧面亮度键）
+sudo bash "$ROOT/scripts/probe-keys.sh"
+
+# 导出内屏 EDID（本机内屏 EDID 为 0 字节，通常仅作确认用）
+bash "$ROOT/scripts/dump-edid.sh"
+```
+
+### macOS
+
+```bash
+# 采集当前音频 / AppleALC / AppleHDA 状态到 diagnostics/audio-diag/
+bash /Volumes/RECOVERY/Hackintosh/scripts/macos-audio-diag.sh
+```
+
+## 配置回退
+
+EFI 分区内的历史备份与 `configs/` 对应（名称可能不同）：
+
+| 备份 | 用途 |
+|---|---|
+| `config-planD-edid.plist` | Plan D：内屏成功显示（`alcid=3`，带 `-v`） |
+| `config-planC-pikera.plist` | Plan C：仅外接 HDMI 可用 |
+| `config-vga.plist` | `-igfxvesa` 保底 |
+| `config-planF-audio33.plist` | 当前配置（layout 33 待验证） |
+
+```bash
+# Ubuntu 下回退到 Plan D（显示已验证成功）
+cp "<EFI挂载点>/EFI/OC/config-planD-edid.plist" "<EFI挂载点>/EFI/OC/config.plist"
+sync
+```
+
+更完整的失败记录、回退步骤和后续排查计划见 [`HACKINTOSH-NOTES.md`](HACKINTOSH-NOTES.md)。
+
+## 上游项目
+
+- [OpenCore](https://github.com/acidanthera/OpenCorePkg) 1.0.8
+- [Lilu](https://github.com/acidanthera/Lilu) 1.7.2
+- [WhateverGreen](https://github.com/acidanthera/WhateverGreen) 1.7.1
+- [AppleALC](https://github.com/acidanthera/AppleALC) 1.9.8
+- [VirtualSMC](https://github.com/acidanthera/VirtualSMC) 1.3.8
+- [NVMeFix](https://github.com/acidanthera/NVMeFix) 1.1.3
+- [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X) 3.0.0
+
+## 免责声明
+
+本项目仅为个人在特定机型上的 Hackintosh 配置与排查记录，不保证适用于其他机器或系统版本。使用前请备份数据与 EFI；不要分享或使用他人的 SMBIOS 序列号。相关 kext 与 OpenCore 的版权/许可归各自上游项目所有。
