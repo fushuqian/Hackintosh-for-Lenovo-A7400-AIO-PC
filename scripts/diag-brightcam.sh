@@ -28,9 +28,10 @@ if [ -d /sys/firmware/acpi/tables ]; then
     [ -e "$f" ] && cp "$f" "$OUT/acpi/dyn_$(basename "$f")" 2>/dev/null
   done
   if [ -n "$IASL" ]; then
-    for f in "$OUT"/acpi/*.aml; do
-      [ -e "$f" ] || continue
-      "$IASL" -d -p "${f%.aml}.dsl" "$f" >/dev/null 2>&1
+    for f in "$OUT"/acpi/*; do
+      [ -f "$f" ] || continue
+      case "$f" in *.dsl|*.txt) continue ;; esac
+      "$IASL" -d -p "${f}.dsl" "$f" >/dev/null 2>&1 || true
     done
     echo "iasl: $IASL" > "$OUT/iasl-version.txt"
     "$IASL" -v >> "$OUT/iasl-version.txt" 2>&1

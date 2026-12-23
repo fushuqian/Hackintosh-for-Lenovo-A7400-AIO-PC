@@ -1,6 +1,6 @@
 # Hackintosh Notes — Lenovo 启天 A7400 AIO
 
-最后更新：2026-12-23 15:30（内屏 Plan D 已成功；项目文件已迁入 `RECOVERY/Hackintosh/`；音频已按 Ubuntu codec 分析切到 layout 33 待重启验证；摄像头/亮度键待 root 诊断）
+最后更新：2026-12-23 15:48（内屏 Plan D 成功；音频 layout 33 待验证；侧面亮度键已定位为 ACPI Video 事件 0x86/0x87，已添加 BrightnessKeys.kext 待重启验证；摄像头仍未枚举）
 
 > **给下次处理的 Agent / 人：开始操作前，必须先完整读取本文件，并读取实际 `<EFI分区>/EFI/OC/config.plist`。**
 > 不要只凭工作目录里的旧 `EFI-fixed`、旧对话或历史报告判断当前配置。
@@ -15,15 +15,16 @@
   - ioreg：`AppleBacklightDisplay` 在线，`IODisplayEDID` 为注入的合成 EDID
   - 关键配置：`AAPL,ig-platform-id = 0x19160000`（`AAAWGQ==`）、无 connector 补丁、SMBIOS `iMac17,1`、不注入 `device-id`、`agdpmod=pikera igfxonln=1`
   - 合成 EDID：`AAPL00,override-no-connect` = 128 字节（源文件 `Hackintosh/edid/edp-edid.bin`）
-- **当前实际生效配置（`<EFI>/EFI/OC/config.plist`，2026-12-23 15:28 改为 Plan F-audio33）**
+- **当前实际生效配置（`<EFI>/EFI/OC/config.plist`，2026-12-23 15:47 改为 Plan G-brightnesskeys）**
   - `boot-args = keepsyms=1 alcid=33 debug=0x100 agdpmod=pikera igfxonln=1`（已去掉 `-v`）
   - `DeviceProperties/Add/PciRoot(0x0)/Pci(0x1F,0x3)/layout-id = 21000000` (33)
+  - `Kernel->Add` 新增 `BrightnessKeys.kext` 1.0.3（位于 AppleALC 后，Arch `x86_64`，MinKernel `15.0.0`，已放入 `EFI/OC/Kexts/BrightnessKeys.kext`）
   - `Misc->Debug->Target = 65`（仅写 EFI 根目录 `opencore-*.txt`）；`ApplePanic=true` 保留
   - ACPI 启用：`SSDT-EC-USBX.aml`、`SSDT-PLUG.aml`、`SSDT-PNLF.aml`（其余 Add 项 Enabled=false）
   - 已 `ocvalidate` 通过
-  - 当前配置备份：`<EFI>/EFI/OC/config-planF-audio33.plist`；快照：`Hackintosh/configs/current/config.plist` = `configs/golden/planF-audio33.plist`
-  - 上一版快照（layout 35）：`Hackintosh/configs/golden/current-20261223-1523.plist`
-  - **本次仅改音频 layout，显示相关设置未动；重启后先确认内屏显示正常，再测声音**
+  - 当前配置备份：`<EFI>/EFI/OC/config-planG-brightnesskeys.plist`；快照：`Hackintosh/configs/current/config.plist` = `configs/golden/planG-brightnesskeys.plist`
+  - 上一版快照（layout 33，无 BrightnessKeys）：`<EFI>/EFI/OC/config-planF-audio33.plist` / `configs/golden/planF-audio33.plist`
+  - **本次仅新增亮度键 kext，显示与音频设置未动；重启后验证侧面亮度键，同时验证 layout 33 音频**
 - **显示回退主线**
   - Plan D 配置：`<EFI>/EFI/OC/config-planD-edid.plist`（`alcid=3`、带 `-v`、Target 67）也已实测内屏成功
   - 副本：`Hackintosh/configs/golden/planD-edid.plist`
@@ -74,11 +75,19 @@
   - `SSDT-PNLF.aml` 已加载（Skylake，`_UID=16` / PWMMax 0x56c），`AppleBacklightDisplay`、`AppleIntelPanelA` 在线
   - 系统设置亮度滑块**物理有效**（用户 14:40 确认）→ 背光通路正常
   - 侧面物理亮度按钮无反应；`AGDCBacklightControl: Didn't find DPMicro`、`PWM_STATUS=0`、ioreg `bklt` 保持 622 属已知现象，不是滑块失效原因
-  - 待查：Ubuntu 下按键是否产生 ACPI/input 事件（DSDT 中 LBAI/WMI1/EC `_Qxx`），再决定 `BrightnessKeys.kext` 或 SSDT 转发
+  - **2026-12-23 15:44 Ubuntu 实测（`diagnostics/brightcam-diag/keys-probe-*.txt`、`acpi-dsl/DSDT.dsl`）**：
+    - 按侧面亮度键时 `Video Bus`（`LNXVIDEO` / `\_SB.PCI0.GFX0`）产生标准输入事件：`KEY_BRIGHTNESSDOWN=224`（60 次）、`KEY_BRIGHTNESSUP=225`（88 次）
+    - 同时 `gpe16`、`gpe17` 计数变化；DSDT `Scope(_GPE)` 中：`_E16` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x87)`（亮度减），`_E17` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x86)`（亮度加）
+    - 结论：固件/EC 热键链路完全正常，走标准 ACPI Video 亮度通知；macOS 缺的是把 `0x86/0x87` 通知转换成亮度键事件
+  - **修复（待重启验证）**：已添加 `BrightnessKeys.kext` 1.0.3（Acidanthera，Lilu 插件，监听 ACPI 面板通知 0x86/0x87 并分发亮度键事件）；无需 DSDT 补丁（DSDT 已是标准 `DD1F` 通知，符合其自动探测）
 - **摄像头**
   - macOS 完全没有摄像头；ACPI 中位于 `XHC@140000 / RHUB / HS08 / CAM0@8`，HS08 下无 `IOUSBHostDevice`
-  - **Ubuntu 下 `lsusb` 也无摄像头、无 `/dev/video*`**（2026-12-23 15:20 检查）→ 不是 macOS 驱动缺失，怀疑 ACPI `_STA`/`_PS0`/GPIO 未上电或 BIOS 禁用
-  - 待 root 运行 `sudo bash Hackintosh/scripts/diag-brightcam.sh` 后分析 DSDT（已自带本地解包的 `iasl`，路径 `Hackintosh/tools/acpica/usr/bin/iasl`）
+  - **Ubuntu 下 `lsusb` 也无摄像头、无 `/dev/video*`**（2026-12-23 15:20 检查）→ 不是 macOS 驱动缺失
+  - **2026-12-23 15:44 DSDT 分析**（`diagnostics/brightcam-diag/acpi-dsl/DSDT.dsl`）：
+    - `\_SB.PCI0.XHC.RHUB.HS08.CAM0`：`_ADR=0x08`，`Name(_STA,0x0F)`，`_UPC` 全 FF（可连接），**没有 `_PS0/_PS3` 或 GPIO/电源方法可调用**；因此不是 ACPI 没上电，而是 HS08 端口上根本没有 USB 设备响应
+    - DSDT 里另有 `I2C2.CAM0`（INT3471 IMX135）和 `I2C4.CAM1`（INT3474 OV2740）设备，其 `_STA` 依赖 EC 字段 `SCSS==1`；但本机 `lspci` 没有 Intel IPU（IPU3）PCI 设备，Ubuntu 也无 IPU3 驱动/`/dev/video`，且 I2C 总线上只有 2-0036/0037/0050 等设备，不能确认摄像头为 I2C 类型
+    - 结论：软件/ACPI 层几乎没有可改的开关；优先检查 **BIOS 摄像头开关 / 硬件排线 / 面板摄像头模块**
+  - 下一步：BIOS（F1）检查 Camera / Integrated Camera 是否 Enabled；若已启用但 Ubuntu/Windows 仍无 USB 设备，属硬件/排线故障可能大
 - **其他待回归**
   - HDMI 与内屏同时输出：Plan D 的日志里只看到内屏在线（`FB1` HPD low / AUX timeout / `Port Enable for fb1 with state=0`）；需确认 HDMI 线插上时是否输出
   - 摄像头/亮度键/音频修复后，最后再清理 `debug=0x100`、`keepsyms=1`、`Debug->Target`、`ApplePanic` 等调试项
@@ -99,10 +108,10 @@
     - `HACKINTOSH-NOTES.md`：本文件
     - `docs/`：`诊断报告.md`、`PLAN-D-README.md`、`README.txt`
     - `configs/current/config.plist`：当前配置副本
-    - `configs/golden/`：`planD-edid.plist`、`planC-hdmi.plist`、`vesa.plist`、`planF-audio33.plist`、`current-20261223-1523.plist`
+    - `configs/golden/`：`planD-edid.plist`、`planC-hdmi.plist`、`vesa.plist`、`planF-audio33.plist`、`planG-brightnesskeys.plist`、`current-20261223-1523.plist`
     - `configs/history/`：其余历史配置
     - `scripts/`：`diag-audio.sh`、`diag-brightcam.sh`、`probe-keys.sh`、`macos-audio-diag.sh`、`dump-edid.sh`、`diag-gpu.sh`
-    - `diagnostics/`：`audio-diag/`（含 `layout-analysis.md`）、`brightcam-diag/`、`gpu-diag.txt`
+    - `diagnostics/`：`audio-diag/`（含 `layout-analysis.md`）、`brightcam-diag/`（含原始 ACPI 表、`acpi-dsl/` 反汇编、`keys-probe-*.txt`）、`gpu-diag.txt`
     - `edid/`：`edp-edid.bin`、`edp-edid-synthetic.bin`、`edp-edid.hex`、`edp-edid.b64`
     - `ssdt-src/`：后续 SSDT 源文件
     - `backup/`：`EFI/`（早期备份）、`EFI-20261223-1523/`（当前 EFI 全量备份）

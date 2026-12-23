@@ -28,8 +28,8 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 | 音频 | 🔄 待验证 | 已按 Ubuntu codec 分析切到 AppleALC layout 33（`alcid=33`），待 macOS 重启验证 |
 | 内置麦克风 | 🔄 待验证 | Ubuntu 下 ALSA 识别正常；macOS 待随 layout 33 验证 |
 | 耳机孔 | ⏳ 未测 | 目前没有有线耳机，未实测输出 |
-| 侧面亮度按键 | ❌ 未解决 | 系统设置滑块有效，侧面按钮无反应；需查 ACPI/EC/WMI 事件 |
-| 摄像头 | ❌ 未解决 | macOS 与 Ubuntu 的 `lsusb` 均未枚举到摄像头，怀疑 ACPI/供电/BIOS 未启用 |
+| 侧面亮度按键 | 🔄 已加 BrightnessKeys 待验证 | Ubuntu 证实按键产生标准 ACPI Video `0x86/0x87` 通知；已加入 `BrightnessKeys.kext` 1.0.3 |
+| 摄像头 | ❌ 未解决 | macOS 与 Ubuntu 的 `lsusb` 均未枚举到摄像头；DSDT 中 HS08.CAM0 无电源方法，优先查 BIOS 摄像头开关/排线 |
 | 睡眠唤醒 | ⏳ 未验证 | — |
 
 ### 显示要点
@@ -49,6 +49,19 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 - 已测试失败：layout 3（设备可见无声）、layout 21（识别 Internal Speakers 无声，因其禁用 `0x14`）、layout 35（系统无音频设备）
 - 当前选择 **layout 33**（Lenovo A340-22IWL AIO）：不覆盖 `0x14`（保留硬件默认扬声器配置），`0x21` 与本机完全一致；分析见 `docs/audio-layout-analysis.md`
 - 当前 `boot-args`：`keepsyms=1 alcid=33 debug=0x100 agdpmod=pikera igfxonln=1`
+- 当前 `Kernel->Add` 已加入 `BrightnessKeys.kext` 1.0.3（位于 AppleALC 之后）
+
+### 侧面亮度键要点
+
+- Ubuntu 实测侧面亮度键通过 `LNXVIDEO` / `Video Bus` 发出 `KEY_BRIGHTNESSDOWN(224)`、`KEY_BRIGHTNESSUP(225)`，并触发 GPE16/GPE17
+- DSDT：`\_GPE._E16` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x87)`（减），`_E17` → `Notify(..., 0x86)`（加），即标准 ACPI Video 亮度通知
+- 已添加 Acidanthera `BrightnessKeys.kext` 1.0.3，无需 DSDT 补丁；重启 macOS 后按侧面 +/- 键验证物理亮度变化
+
+### 摄像头要点
+
+- Ubuntu `lsusb` 与 macOS 均无摄像头设备；`/dev/video*` 不存在
+- DSDT：`\_SB.PCI0.XHC.RHUB.HS08.CAM0` 的 `_STA=0x0F`、`_UPC` 可用，但没有 `_PS0/_PS3`/GPIO 电源方法可调用 → ACPI 层无开关可改
+- 优先在 BIOS（F1）检查 Camera / Integrated Camera 是否 Enabled；若已启用仍无 USB 枚举，需检查面板摄像头排线/硬件
 
 ## 仓库结构
 
@@ -61,12 +74,14 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 │   └── OC/{ACPI,Drivers,Kexts,Resources,Tools,OpenCore.efi,config.plist}
 ├── configs/
 │   ├── README.md
-│   ├── golden/                  # 关键历史配置（Plan C/D/F、VESA 保底，均已脱敏）
+│   ├── current/config.plist     # 当前生效配置副本（已脱敏）
+│   ├── golden/                  # 关键历史配置（Plan C/D/F/G、VESA 保底，均已脱敏）
 │   └── history/                 # 测试配置备份（Plan A/B、layout 11/21/33/35/36 等，均已脱敏）
 ├── docs/
 │   ├── 诊断报告.md              # 最初 kernel panic 与配置修复记录
 │   ├── PLAN-D-README.md         # 合成 EDID 方案说明
-│   └── audio-layout-analysis.md # ALC235 layout 对比分析
+│   ├── audio-layout-analysis.md # ALC235 layout 对比分析
+│   └── brightness-camera-findings.md # 亮度键与摄像头 ACPI 定位
 ├── edid/                        # 合成 eDP EDID（.bin/.hex/.b64）
 ├── scripts/                     # Ubuntu / macOS 诊断脚本
 └── .gitignore
@@ -130,7 +145,8 @@ EFI 分区内的历史备份与 `configs/` 对应（名称可能不同）：
 | `config-planD-edid.plist` | Plan D：内屏成功显示（`alcid=3`，带 `-v`） |
 | `config-planC-pikera.plist` | Plan C：仅外接 HDMI 可用 |
 | `config-vga.plist` | `-igfxvesa` 保底 |
-| `config-planF-audio33.plist` | 当前配置（layout 33 待验证） |
+| `config-planF-audio33.plist` | layout 33 音频候选（无 BrightnessKeys） |
+| `config-planG-brightnesskeys.plist` | 当前配置（layout 33 + BrightnessKeys.kext，待验证） |
 
 ```bash
 # Ubuntu 下回退到 Plan D（显示已验证成功）
@@ -149,6 +165,7 @@ sync
 - [VirtualSMC](https://github.com/acidanthera/VirtualSMC) 1.3.8
 - [NVMeFix](https://github.com/acidanthera/NVMeFix) 1.1.3
 - [RealtekRTL8111](https://github.com/Mieze/RTL8111_driver_for_OS_X) 3.0.0
+- [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys) 1.0.3
 
 ## 免责声明
 
