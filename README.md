@@ -25,10 +25,10 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 | 内置屏幕 / 核显 | ✅ 已成功 | 需要合成 EDID 注入；1600x900，HD 530，VRAM 1536 MB，Metal 正常 |
 | 亮度调节（系统设置滑块） | ✅ 已成功 | `SSDT-PNLF.aml` + `AppleBacklightDisplay` |
 | 外接 HDMI | ✅ / 待回归 | Plan C 时 HDMI 单独输出正常；内屏成功后的同时双屏输出待确认 |
-| 音频 | 🔄 待验证 | 已按 Ubuntu codec 分析切到 AppleALC layout 33（`alcid=33`），待 macOS 重启验证 |
-| 内置麦克风 | 🔄 待验证 | Ubuntu 下 ALSA 识别正常；macOS 待随 layout 33 验证 |
-| 耳机孔 | ⏳ 未测 | 目前没有有线耳机，未实测输出 |
-| 侧面亮度按键 | 🔄 已加 BrightnessKeys 待验证 | Ubuntu 证实按键产生标准 ACPI Video `0x86/0x87` 通知；已加入 `BrightnessKeys.kext` 1.0.3 |
+| 音频 | ⚠️ 部分可用 | 已固定 AppleALC layout 35（`alcid=35`）；耳机孔外接音箱播放正常，内置扬声器在 macOS 与 Ubuntu 下均无声；重启后音频设备需等待一段时间才出现 |
+| 内置麦克风 | ⏳ 未验证 | Ubuntu 下 ALSA 识别正常；layout 35 的 ConfigData 禁用了 `0x12` 内置麦，macOS 下未实测 |
+| 耳机孔 | ✅ 已确认 | 外接音箱可正常播放（layout 35，当前生效）；有线耳机本身未单独测试 |
+| 侧面亮度按键 | ✅ 已成功 | `BrightnessKeys.kext` 1.0.3 生效，侧面 +/- 键可调物理亮度 |
 | 摄像头 | ❌ 未解决 | macOS 与 Ubuntu 的 `lsusb` 均未枚举到摄像头；DSDT 中 HS08.CAM0 无电源方法，优先查 BIOS 摄像头开关/排线 |
 | 睡眠唤醒 | ⏳ 未验证 | — |
 
@@ -46,16 +46,17 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
   - `0x21 = 0x02211020` 耳机输出
   - `0x12 = 0x90a60140` 内置麦克风
   - `0x19 = 0x02a11030` 外接麦克风
-- 已测试失败：layout 3（设备可见无声）、layout 21（识别 Internal Speakers 无声，因其禁用 `0x14`）、layout 35（系统无音频设备）
-- 当前选择 **layout 33**（Lenovo A340-22IWL AIO）：不覆盖 `0x14`（保留硬件默认扬声器配置），`0x21` 与本机完全一致；分析见 `docs/audio-layout-analysis.md`
-- 当前 `boot-args`：`keepsyms=1 alcid=33 debug=0x100 agdpmod=pikera igfxonln=1`
+- 已测试：layout 3 / 21 / 33 / 35 均无法让内置扬声器发声（macOS 与 Ubuntu 下内置扬声器均无声）；layout 33/35 能枚举输出设备，但内置扬声器仍无声
+- 当前固定 **layout 35**（`alcid=35`，Lenovo Qitian M420）：耳机孔（`0x21`）外接音箱播放正常；已移除诊断参数 `alcverbs=1`，分析见 `docs/audio-layout-analysis.md`
+- 当前 `boot-args`：`keepsyms=1 alcid=35 debug=0x100 agdpmod=pikera igfxonln=1`
 - 当前 `Kernel->Add` 已加入 `BrightnessKeys.kext` 1.0.3（位于 AppleALC 之后）
+- 已知现象：每次重启后系统需要一段时间才能识别音频设备
 
 ### 侧面亮度键要点
 
 - Ubuntu 实测侧面亮度键通过 `LNXVIDEO` / `Video Bus` 发出 `KEY_BRIGHTNESSDOWN(224)`、`KEY_BRIGHTNESSUP(225)`，并触发 GPE16/GPE17
 - DSDT：`\_GPE._E16` → `Notify(\_SB.PCI0.GFX0.DD1F, 0x87)`（减），`_E17` → `Notify(..., 0x86)`（加），即标准 ACPI Video 亮度通知
-- 已添加 Acidanthera `BrightnessKeys.kext` 1.0.3，无需 DSDT 补丁；重启 macOS 后按侧面 +/- 键验证物理亮度变化
+- 已添加 Acidanthera `BrightnessKeys.kext` 1.0.3，无需 DSDT 补丁；已实测侧面 +/- 键可正常调节物理亮度
 
 ### 摄像头要点
 
@@ -75,8 +76,8 @@ Lenovo 启天 A7400 一体机安装 macOS Monterey 12.7.6 的 OpenCore 配置、
 ├── configs/
 │   ├── README.md
 │   ├── current/config.plist     # 当前生效配置副本（已脱敏）
-│   ├── golden/                  # 关键历史配置（Plan C/D/F/G、VESA 保底，均已脱敏）
-│   └── history/                 # 测试配置备份（Plan A/B、layout 11/21/33/35/36 等，均已脱敏）
+│   ├── golden/                  # 关键配置（Plan D 内屏、Plan J 最终音频、VESA 保底等，均已脱敏）
+│   └── history/                 # 测试配置备份（Plan A/B、Plan H/I、layout 11/21/33/35/36 等，均已脱敏）
 ├── docs/
 │   ├── 诊断报告.md              # 最初 kernel panic 与配置修复记录
 │   ├── PLAN-D-README.md         # 合成 EDID 方案说明
@@ -146,7 +147,10 @@ EFI 分区内的历史备份与 `configs/` 对应（名称可能不同）：
 | `config-planC-pikera.plist` | Plan C：仅外接 HDMI 可用 |
 | `config-vga.plist` | `-igfxvesa` 保底 |
 | `config-planF-audio33.plist` | layout 33 音频候选（无 BrightnessKeys） |
-| `config-planG-brightnesskeys.plist` | 当前配置（layout 33 + BrightnessKeys.kext，待验证） |
+| `config-planG-brightnesskeys.plist` | layout 33 + BrightnessKeys.kext |
+| `config-planJ-final-audio35-brightnesskeys.plist` | 当前最终配置（layout 35 + BrightnessKeys，无 `alcverbs=1`） |
+
+> 注意：EFI 分区上旧的 `config-planH-audio35-brightnesskeys.plist` 实际内容仍是 layout 33，`config-planI-debugverbs-audio35.plist` 实际不含 `alcverbs=1`；名称有误导，回退请以 `config-planJ-final-audio35-brightnesskeys.plist` 或 `HACKINTOSH-NOTES.md` 为准。
 
 ```bash
 # Ubuntu 下回退到 Plan D（显示已验证成功）

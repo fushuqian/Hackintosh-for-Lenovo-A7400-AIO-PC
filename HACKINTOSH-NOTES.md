@@ -1,13 +1,13 @@
 # Hackintosh Notes — Lenovo 启天 A7400 AIO
 
-最后更新：2026-12-23 15:48（内屏 Plan D 成功；音频 layout 33 待验证；侧面亮度键已定位为 ACPI Video 事件 0x86/0x87，已添加 BrightnessKeys.kext 待重启验证；摄像头仍未枚举）
+最后更新：2026-12-23 17:10（内屏 Plan D 成功；侧面亮度键已确认正常；已实际应用 Plan J：layout 35 + BrightnessKeys、移除 `alcverbs=1`；内置扬声器在 macOS/Ubuntu 仍无声、耳机孔外接音箱正常；摄像头仍未枚举）
 
 > **给下次处理的 Agent / 人：开始操作前，必须先完整读取本文件，并读取实际 `<EFI分区>/EFI/OC/config.plist`。**
 > 不要只凭工作目录里的旧 `EFI-fixed`、旧对话或历史报告判断当前配置。
 
 用途：如果重启后黑屏，启动 Ubuntu/Linux 维护系统，让 Agent 先读本文件，再继续排查/修改。
 
-## 当前状态（最重要，2026-12-23 15:30）
+## 当前状态（最重要，2026-12-23 17:10）
 
 - **显示 / 核显：已成功（Plan D）**
   - 内核日志：`[EDID] Using the override edid`、`return 0`；`newOnline=1, fOnline=1, newPortType=3`；`Connection_probe: newOnline=1, fOnline=1`
@@ -15,16 +15,14 @@
   - ioreg：`AppleBacklightDisplay` 在线，`IODisplayEDID` 为注入的合成 EDID
   - 关键配置：`AAPL,ig-platform-id = 0x19160000`（`AAAWGQ==`）、无 connector 补丁、SMBIOS `iMac17,1`、不注入 `device-id`、`agdpmod=pikera igfxonln=1`
   - 合成 EDID：`AAPL00,override-no-connect` = 128 字节（源文件 `Hackintosh/edid/edp-edid.bin`）
-- **当前实际生效配置（`<EFI>/EFI/OC/config.plist`，2026-12-23 15:47 改为 Plan G-brightnesskeys）**
-  - `boot-args = keepsyms=1 alcid=33 debug=0x100 agdpmod=pikera igfxonln=1`（已去掉 `-v`）
-  - `DeviceProperties/Add/PciRoot(0x0)/Pci(0x1F,0x3)/layout-id = 21000000` (33)
-  - `Kernel->Add` 新增 `BrightnessKeys.kext` 1.0.3（位于 AppleALC 后，Arch `x86_64`，MinKernel `15.0.0`，已放入 `EFI/OC/Kexts/BrightnessKeys.kext`）
-  - `Misc->Debug->Target = 65`（仅写 EFI 根目录 `opencore-*.txt`）；`ApplePanic=true` 保留
-  - ACPI 启用：`SSDT-EC-USBX.aml`、`SSDT-PLUG.aml`、`SSDT-PNLF.aml`（其余 Add 项 Enabled=false）
-  - 已 `ocvalidate` 通过
-  - 当前配置备份：`<EFI>/EFI/OC/config-planG-brightnesskeys.plist`；快照：`Hackintosh/configs/current/config.plist` = `configs/golden/planG-brightnesskeys.plist`
-  - 上一版快照（layout 33，无 BrightnessKeys）：`<EFI>/EFI/OC/config-planF-audio33.plist` / `configs/golden/planF-audio33.plist`
-  - **本次仅新增亮度键 kext，显示与音频设置未动；重启后验证侧面亮度键，同时验证 layout 33 音频**
+- **当前配置状态（2026-12-23 17:10 已应用 Plan J 到实际 EFI）**
+  - `<EFI>/EFI/OC/config.plist` 已通过管理员授权挂载并实际更新；`boot-args = keepsyms=1 alcid=35 debug=0x100 agdpmod=pikera igfxonln=1`，`layout-id = 23000000` (35)，`BrightnessKeys.kext` 与 `AppleALC.kext` 保持启用。
+  - 相对修改前的唯一变化：从 boot-args 移除诊断参数 `alcverbs=1`。`plutil -lint` 通过，plistlib 读取正常。
+  - 修改前实际备份：`<EFI>/EFI/OC/config-backup-before-planJ-20261223-1720.plist`；项目副本：`configs/history/config-planI-debugverbs-audio35-actual.plist`。
+  - 正式配置备份：`<EFI>/EFI/OC/config-planJ-final-audio35-brightnesskeys.plist`；项目快照：`configs/current/config.plist` = `configs/golden/planJ-final-audio35-brightnesskeys.plist`。
+  - 注意：EFI 上旧的 `config-planH-audio35-brightnesskeys.plist` 实际内容仍是 layout 33，名称与内容不符，不要拿它回退 layout 35；EFI 上旧的 `config-planI-debugverbs-audio35.plist` 实际不含 `alcverbs=1`，名称同样有误导。以 Plan J 为准。
+  - 显示/亮度配置保持已验证状态；不要为音频排查改动显示注入或移除 BrightnessKeys。
+- **音频最新状态：Ubuntu 与 macOS 下内置扬声器均无声；macOS 耳机孔外接音箱可正常播放视频；每次重启后音频设备延迟出现。**日常布局已固定为 layout 35、去掉诊断参数 `alcverbs=1`。这只固定已验证耳机孔可用的布局，不能保证解决设备延迟枚举；若要继续查，先区分“重启后设备尚未枚举”和“设备出现但内置扬声器无声”。详见 `diagnostics/audio-diag/macos-audio-followup-20261223.md`。
 - **显示回退主线**
   - Plan D 配置：`<EFI>/EFI/OC/config-planD-edid.plist`（`alcid=3`、带 `-v`、Target 67）也已实测内屏成功
   - 副本：`Hackintosh/configs/golden/planD-edid.plist`
@@ -50,11 +48,11 @@
   - 声卡：Realtek ALC235（Linux 显示 ALC233 名，Vendor `0x10ec0235`，Subsystem `0x17aa3118`，PCI `8086:a170`，HDA 驱动 `snd_hda_intel`）；AppleALC 1.9.8 + Lilu 1.7.2
   - layout 3（Mirone Laptop Patch ALC235）：AppleHDAEngineOutput 建立、设备可见、`afplay` 无报错，但物理扬声器无声
   - layout 21（Lenovo C530 Desktop，Andres ZeroCross）：能识别 Internal Speakers，但物理扬声器无声
-  - layout 35（Lenovo Qitian M420）：**用户报告系统里连音频设备都没有**
+  - layout 35（Lenovo Qitian M420）：早先曾报告系统里没有音频设备；**2026-12-23 16:30 后续测试已能枚举 Built-in Output / Internal Speakers，但仍无声**，见最新跟进记录
   - layout 33（Lenovo A340-22IWL AIO）：**当前切到 layout 33 待验证**；分析见 `Hackintosh/diagnostics/audio-diag/layout-analysis.md`
     - AppleALC 1.9.8 中 layout 33 的 `ConfigData` 不覆盖 `0x14`（保留硬件默认 `0x90170110`，正好是内置扬声器），`0x21` 精确匹配 `0x02211020`，`0x12`/`0x19` 仅 association 编号差异
     - layout 21 的 ConfigData 把 `0x1b` 当内置扬声器并禁用 `0x14` → 解释了为何识别 Internal Speakers 却无声
-    - layout 35 虽 `0x14` 匹配，但禁用了 `0x12` 内置麦并把 `0x1a` 当 mic，且用户报告系统无音频设备，弃用
+    - layout 35 虽 `0x14` 匹配，但禁用了 `0x12` 内置麦并把 `0x1a` 当 mic；早期测试曾报告无音频设备，后续已能枚举输出但内置扬声器仍无声，详见最新跟进记录
   - layout 11 / 36：配置已备但未见实测记录
   - **Ubuntu 下 ALC235 codec 拓扑（2026-12-23 15:24 采集，`Hackintosh/diagnostics/audio-diag/`）**
     - `0x12` Pin Default `0x90a60140` 内置麦克风（Fixed Mic at Int）
@@ -65,7 +63,7 @@
     - DAC `0x02`/`0x03` 均 Stereo Amp-Out，amp 初始值 `0x38`/`0x00`
     - HDMI 音频为独立 codec `80862809`（card0 codec#2）
     - 内置麦克风在 Ubuntu 下 ALSA Capture/Internal Mic Boost 控件正常；**用户当前没有有线耳机，无法实测耳机孔输出**
-  - 下一步（重启进 macOS 后）：
+  - 以下是该时点的历史计划，已被 2026-12-23 16:50 的后续诊断更新取代：
     1. 确认内屏正常；在声音设置查看输出/输入设备，播放测试音验内置扬声器，测试内置麦克风录音
     2. 运行 `bash /Volumes/RECOVERY/Hackintosh/scripts/macos-audio-diag.sh` 抓日志
     3. 若 layout 33 仍无声，用 AppleALC Release 自带 `alc-verb` 对 layout 33/21 调试 `0x14` 路径的 amp/EAPD/GPIO verb；若只差 verb 用 `DeviceProperties` 的 `alc-verbs` 固化

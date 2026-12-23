@@ -418,7 +418,7 @@
 			<dict>
 				<key>layout-id</key>
 				<data>
-				IQAAAA==
+				IwAAAA==
 				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0x2,0x0)</key>
@@ -1419,7 +1419,7 @@
 				Rg==
 				</data>
 				<key>boot-args</key>
-				<string>keepsyms=1 alcid=33 debug=0x100 agdpmod=pikera igfxonln=1</string>
+				<string>keepsyms=1 alcid=35 debug=0x100 agdpmod=pikera igfxonln=1</string>
 				<key>csr-active-config</key>
 				<data>
 				AAAAAA==
